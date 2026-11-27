@@ -1,0 +1,65 @@
+pgbench: setting random seed to 43181
+pgbench (17.12 (Debian 17.12-1.pgdg13+1))
+pgbench: error: client 1 script 1 aborted in command 1 query 0: ERROR:  canceling statement due to statement timeout
+pgbench: error: client 3 script 4 aborted in command 2 query 0: ERROR:  canceling statement due to statement timeout
+pgbench: error: client 4 script 4 aborted in command 2 query 0: ERROR:  canceling statement due to statement timeout
+pgbench: error: client 7 script 1 aborted in command 1 query 0: ERROR:  canceling statement due to statement timeout
+transaction type: multiple scripts
+scaling factor: 1
+query mode: extended
+number of clients: 8
+number of threads: 8
+maximum number of tries: 1
+duration: 3 s
+number of transactions actually processed: 66
+number of failed transactions: 0 (0.000%)
+number of transactions skipped: 5 (7.042%)
+number of transactions above the 1000.0 ms latency limit: 10/66 (15.152%)
+latency average = 396.127 ms
+latency stddev = 553.974 ms
+rate limit schedule lag: avg 144.066 (max 993.785) ms
+initial connection time = 17.494 ms
+tps = 15.436401 (without initial connection time)
+SQL script 1: /benchmarks/sql/workloads/lookup.sql
+ - weight: 48 (targets 56.5% of total)
+ - 44 transactions (66.7% of total, tps = 10.290934)
+ - number of failed transactions: 0 (0.000%)
+ - number of transactions skipped: 1 (2.222%)
+ - latency average = 141.579 ms
+ - latency stddev = 245.203 ms
+SQL script 2: /benchmarks/sql/workloads/list.sql
+ - weight: 8 (targets 9.4% of total)
+ - 7 transactions (10.6% of total, tps = 1.637194)
+ - number of failed transactions: 0 (0.000%)
+ - number of transactions skipped: 3 (30.000%)
+ - latency average = 868.301 ms
+ - latency stddev = 403.658 ms
+SQL script 3: /benchmarks/sql/workloads/stock.sql
+ - weight: 5 (targets 5.9% of total)
+ - 3 transactions (4.5% of total, tps = 0.701655)
+ - number of failed transactions: 0 (0.000%)
+ - number of transactions skipped: 1 (25.000%)
+ - latency average = 1269.084 ms
+ - latency stddev = 796.495 ms
+SQL script 4: /benchmarks/sql/workloads/cursor.sql
+ - weight: 7 (targets 8.2% of total)
+ - 3 transactions (4.5% of total, tps = 0.701655)
+ - number of failed transactions: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 1448.148 ms
+ - latency stddev = 412.635 ms
+SQL script 5: /benchmarks/sql/workloads/brand.sql
+ - weight: 12 (targets 14.1% of total)
+ - 7 transactions (10.6% of total, tps = 1.637194)
+ - number of failed transactions: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 808.929 ms
+ - latency stddev = 603.237 ms
+SQL script 6: /benchmarks/sql/workloads/outbox_pending.sql
+ - weight: 5 (targets 5.9% of total)
+ - 2 transactions (3.0% of total, tps = 0.467770)
+ - number of failed transactions: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 11.291 ms
+ - latency stddev = 9.585 ms
+pgbench: error: Run was aborted; the above results are incomplete.

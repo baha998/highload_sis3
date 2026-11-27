@@ -1,0 +1,60 @@
+pgbench: setting random seed to 43183
+pgbench (17.12 (Debian 17.12-1.pgdg13+1))
+transaction type: multiple scripts
+scaling factor: 1
+query mode: extended
+number of clients: 8
+number of threads: 8
+maximum number of tries: 1
+duration: 30 s
+number of transactions actually processed: 246
+number of failed transactions: 0 (0.000%)
+number of transactions skipped: 0 (0.000%)
+number of transactions above the 1000.0 ms latency limit: 0/246 (0.000%)
+latency average = 1.914 ms
+latency stddev = 3.068 ms
+rate limit schedule lag: avg 0.173 (max 1.377) ms
+initial connection time = 21.110 ms
+tps = 8.248427 (without initial connection time)
+SQL script 1: /benchmarks/sql/workloads/lookup.sql
+ - weight: 48 (targets 56.5% of total)
+ - 140 transactions (56.9% of total, tps = 4.694226)
+ - number of failed transactions: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 1.454 ms
+ - latency stddev = 1.441 ms
+SQL script 2: /benchmarks/sql/workloads/list.sql
+ - weight: 8 (targets 9.4% of total)
+ - 29 transactions (11.8% of total, tps = 0.972375)
+ - number of failed transactions: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 1.566 ms
+ - latency stddev = 1.280 ms
+SQL script 3: /benchmarks/sql/workloads/stock.sql
+ - weight: 5 (targets 5.9% of total)
+ - 17 transactions (6.9% of total, tps = 0.570013)
+ - number of failed transactions: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 3.362 ms
+ - latency stddev = 3.916 ms
+SQL script 4: /benchmarks/sql/workloads/cursor.sql
+ - weight: 7 (targets 8.2% of total)
+ - 22 transactions (8.9% of total, tps = 0.737664)
+ - number of failed transactions: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 1.492 ms
+ - latency stddev = 0.695 ms
+SQL script 5: /benchmarks/sql/workloads/brand.sql
+ - weight: 12 (targets 14.1% of total)
+ - 27 transactions (11.0% of total, tps = 0.905315)
+ - number of failed transactions: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 4.302 ms
+ - latency stddev = 7.370 ms
+SQL script 6: /benchmarks/sql/workloads/outbox_pending.sql
+ - weight: 5 (targets 5.9% of total)
+ - 11 transactions (4.5% of total, tps = 0.368832)
+ - number of failed transactions: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 1.438 ms
+ - latency stddev = 0.958 ms

@@ -1,0 +1,47 @@
+pgbench: setting random seed to 3723
+pgbench (17.12 (Debian 17.12-1.pgdg13+1))
+transaction type: multiple scripts
+scaling factor: 1
+query mode: extended
+number of clients: 4
+number of threads: 4
+maximum number of tries: 1
+duration: 20 s
+number of transactions actually processed: 2958
+number of failed transactions: 0 (0.000%)
+number of serialization failures: 0 (0.000%)
+number of deadlock failures: 0 (0.000%)
+number of transactions skipped: 0 (0.000%)
+number of transactions above the 1000.0 ms latency limit: 0/2958 (0.000%)
+latency average = 10.786 ms
+latency stddev = 12.291 ms
+rate limit schedule lag: avg 3.453 (max 71.953) ms
+initial connection time = 15.046 ms
+tps = 147.996753 (without initial connection time)
+SQL script 1: /benchmarks/sql/workloads/range.sql
+ - weight: 40 (targets 40.0% of total)
+ - 1134 transactions (38.3% of total, tps = 56.737092)
+ - number of failed transactions: 0 (0.000%)
+ - number of serialization failures: 0 (0.000%)
+ - number of deadlock failures: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 5.410 ms
+ - latency stddev = 9.637 ms
+SQL script 2: /benchmarks/sql/workloads/pending.sql
+ - weight: 45 (targets 45.0% of total)
+ - 1332 transactions (45.0% of total, tps = 66.643568)
+ - number of failed transactions: 0 (0.000%)
+ - number of serialization failures: 0 (0.000%)
+ - number of deadlock failures: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 15.852 ms
+ - latency stddev = 13.327 ms
+SQL script 3: /benchmarks/sql/workloads/partition_insert.sql
+ - weight: 15 (targets 15.0% of total)
+ - 489 transactions (16.5% of total, tps = 24.465995)
+ - number of failed transactions: 0 (0.000%)
+ - number of serialization failures: 0 (0.000%)
+ - number of deadlock failures: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 9.585 ms
+ - latency stddev = 8.781 ms

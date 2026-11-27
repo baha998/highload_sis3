@@ -1,0 +1,32 @@
+{
+  "samples": {
+    "all": {
+      "n": 120,
+      "p50_ms": 12.253,
+      "p95_ms": 21.612,
+      "p99_ms": 26.341
+    },
+    "flag": {
+      "n": 120,
+      "p50_ms": 12.253,
+      "p95_ms": 21.612,
+      "p99_ms": 26.341
+    }
+  },
+  "schedule_lag": {
+    "p50_ms": null,
+    "p95_ms": null,
+    "p99_ms": null
+  },
+  "failed_or_dropped": {},
+  "error_rate": 0.0,
+  "drop_rate": 0.0,
+  "successful_tps_per_configured_second": 6.0,
+  "pgbench_successful_tps": 75.012565,
+  "pgbench_elapsed_seconds": 1.599731991567013,
+  "cluster_wal_bytes": 68851728,
+  "pgbench_exit_code": 0,
+  "status": "completed",
+  "clients": 1,
+  "offered_tps": 0
+}

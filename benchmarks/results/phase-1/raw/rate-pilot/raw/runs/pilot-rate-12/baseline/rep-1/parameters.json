@@ -1,0 +1,23 @@
+{
+  "variant": "baseline",
+  "scenario": "pilot-rate-12",
+  "rep": 1,
+  "rate": 12,
+  "warmup_seconds": 3,
+  "configured_seconds": 9,
+  "clients": 8,
+  "seed": 43191,
+  "workloads": [
+    "lookup@48",
+    "list@8",
+    "stock@5",
+    "cursor@7",
+    "brand@12",
+    "outbox_pending@5",
+    "insert@5",
+    "update_price@5",
+    "update_description@5"
+  ],
+  "db": "sis3_823d6a6f21414baa",
+  "before_bytes": 573658803
+}

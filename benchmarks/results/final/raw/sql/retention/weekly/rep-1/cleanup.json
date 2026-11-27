@@ -1,0 +1,16 @@
+{
+  "start_epoch": 1795809600.335467,
+  "end_epoch": 1795809600.364311,
+  "seconds": 0.028844,
+  "window_cluster_wal_bytes": 428520,
+  "rows_removed": 40450,
+  "partitions_removed": 6,
+  "rejected": 0,
+  "remaining_expired": 0,
+  "total_bytes_after": 30392320,
+  "estimated_dead_tuples": 0,
+  "eligible_before": 40450,
+  "eligible_fingerprint": -159499743688099731130,
+  "total_bytes_before": 64847872,
+  "storage_reclaimed_bytes": 34455552
+}

@@ -1,0 +1,10 @@
+{
+  "events": 76301,
+  "pending": 2860,
+  "expired": 40450,
+  "expired_pending": 0,
+  "expired_fingerprint": -159499743688099731130,
+  "fingerprint": "272727299435433287487",
+  "leaf_tables": 1,
+  "bytes": 62414848
+}

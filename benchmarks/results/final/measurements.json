@@ -1,0 +1,676 @@
+{
+  "partitioning": {
+    "ordinary": {
+      "fixture": {
+        "events": 75846,
+        "pending": 2405,
+        "expired": 40450,
+        "expired_pending": 0,
+        "expired_fingerprint": -159499743688099731130,
+        "fingerprint": "242017294473155922375",
+        "leaf_tables": 1,
+        "bytes": 62382080
+      },
+      "plans": {
+        "pending": {
+          "planning_ms": 0.395,
+          "execution_ms": 0.404,
+          "relation_scans": 1,
+          "node_types": [
+            "Limit",
+            "Index Scan"
+          ],
+          "scan_output_rows": 100
+        },
+        "range": {
+          "planning_ms": 0.328,
+          "execution_ms": 0.358,
+          "relation_scans": 1,
+          "node_types": [
+            "Aggregate",
+            "Index Only Scan"
+          ],
+          "scan_output_rows": 2529
+        }
+      },
+      "tps": 149.76463,
+      "errors": 0,
+      "skips": 0,
+      "pending": {
+        "p50": 1.971,
+        "p95": 4.852499999999999,
+        "p99": 8.465499999999999,
+        "samples": [
+          1375,
+          1332
+        ]
+      },
+      "range": {
+        "p50": 1.627,
+        "p95": 4.327,
+        "p99": 8.096,
+        "samples": [
+          1193,
+          1136
+        ]
+      },
+      "partition_insert": {
+        "p50": 4.5794999999999995,
+        "p95": 9.479500000000002,
+        "p99": 17.935,
+        "samples": [
+          455,
+          489
+        ]
+      }
+    },
+    "daily": {
+      "fixture": {
+        "events": 75846,
+        "pending": 2405,
+        "expired": 40450,
+        "expired_pending": 0,
+        "expired_fingerprint": -159499743688099731130,
+        "fingerprint": "242017294473155922375",
+        "leaf_tables": 79,
+        "bytes": 70991872
+      },
+      "plans": {
+        "pending": {
+          "planning_ms": 18.361,
+          "execution_ms": 1.282,
+          "relation_scans": 79,
+          "node_types": [
+            "Limit",
+            "Merge Append",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "scan_output_rows": 127
+        },
+        "range": {
+          "planning_ms": 1.636,
+          "execution_ms": 0.525,
+          "relation_scans": 2,
+          "node_types": [
+            "Aggregate",
+            "Append",
+            "Index Only Scan",
+            "Index Only Scan"
+          ],
+          "scan_output_rows": 2529
+        }
+      },
+      "tps": 149.71407900000003,
+      "errors": 0,
+      "skips": 0,
+      "pending": {
+        "p50": 11.2955,
+        "p95": 52.692499999999995,
+        "p99": 147.81099999999998,
+        "samples": [
+          1375,
+          1333
+        ]
+      },
+      "range": {
+        "p50": 1.726,
+        "p95": 24.378,
+        "p99": 118.815,
+        "samples": [
+          1193,
+          1136
+        ]
+      },
+      "partition_insert": {
+        "p50": 6.912,
+        "p95": 33.9035,
+        "p99": 135.3785,
+        "samples": [
+          455,
+          489
+        ]
+      }
+    },
+    "weekly": {
+      "fixture": {
+        "events": 75846,
+        "pending": 2405,
+        "expired": 40450,
+        "expired_pending": 0,
+        "expired_fingerprint": -159499743688099731130,
+        "fingerprint": "242017294473155922375",
+        "leaf_tables": 12,
+        "bytes": 64749568
+      },
+      "plans": {
+        "pending": {
+          "planning_ms": 2.93,
+          "execution_ms": 0.351,
+          "relation_scans": 12,
+          "node_types": [
+            "Limit",
+            "Merge Append",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "scan_output_rows": 103
+        },
+        "range": {
+          "planning_ms": 0.743,
+          "execution_ms": 0.421,
+          "relation_scans": 1,
+          "node_types": [
+            "Aggregate",
+            "Index Only Scan"
+          ],
+          "scan_output_rows": 2529
+        }
+      },
+      "tps": 149.7130565,
+      "errors": 0,
+      "skips": 0,
+      "pending": {
+        "p50": 2.2875,
+        "p95": 7.482,
+        "p99": 12.849,
+        "samples": [
+          1375,
+          1333
+        ]
+      },
+      "range": {
+        "p50": 1.113,
+        "p95": 4.3365,
+        "p99": 9.1655,
+        "samples": [
+          1193,
+          1136
+        ]
+      },
+      "partition_insert": {
+        "p50": 6.0225,
+        "p95": 11.187999999999999,
+        "p99": 27.336499999999997,
+        "samples": [
+          455,
+          489
+        ]
+      }
+    }
+  },
+  "retention": {
+    "ordinary": {
+      "isolated": {
+        "seconds": 0.1881705,
+        "window_cluster_wal_bytes": 54731284.0,
+        "estimated_dead_tuples": 40450.0,
+        "storage_reclaimed_bytes": 0.0,
+        "rows_removed": 40450.0,
+        "partitions_removed": 0.0
+      },
+      "eligible_fingerprint": -159499743688099731130,
+      "concurrent": {
+        "seconds": 0.3611755,
+        "window_cluster_wal_bytes": 54499260.0,
+        "estimated_dead_tuples": 40450.0,
+        "storage_reclaimed_bytes": 0.0,
+        "rows_removed": 40450.0,
+        "partitions_removed": 0.0
+      },
+      "tps": 149.7576965,
+      "all": {
+        "p50": 3.2815000000000003,
+        "p95": 11.6015,
+        "p99": 23.6805,
+        "samples": [
+          3023,
+          2957
+        ]
+      },
+      "overlap": [
+        {
+          "range_overlapping_cleanup": {
+            "n": 21,
+            "p50_ms": 6.967,
+            "p95_ms": 35.377,
+            "p99_ms": 36.716
+          },
+          "pending_overlapping_cleanup": {
+            "n": 31,
+            "p50_ms": 1.982,
+            "p95_ms": 8.462,
+            "p99_ms": 24.095
+          },
+          "partition_insert_overlapping_cleanup": {
+            "n": 8,
+            "p50_ms": 26.002,
+            "p95_ms": 37.852,
+            "p99_ms": 37.852
+          }
+        },
+        {
+          "range_overlapping_cleanup": {
+            "n": 19,
+            "p50_ms": 8.018,
+            "p95_ms": 33.009,
+            "p99_ms": 33.009
+          },
+          "partition_insert_overlapping_cleanup": {
+            "n": 11,
+            "p50_ms": 14.655,
+            "p95_ms": 32.181,
+            "p99_ms": 32.181
+          },
+          "pending_overlapping_cleanup": {
+            "n": 19,
+            "p50_ms": 3.22,
+            "p95_ms": 18.201,
+            "p99_ms": 18.201
+          }
+        }
+      ],
+      "errors": 0,
+      "skips": 0
+    },
+    "weekly": {
+      "isolated": {
+        "seconds": 0.031434000000000004,
+        "window_cluster_wal_bytes": 418856.0,
+        "estimated_dead_tuples": 0.0,
+        "storage_reclaimed_bytes": 34455552.0,
+        "rows_removed": 40450.0,
+        "partitions_removed": 6.0
+      },
+      "eligible_fingerprint": -159499743688099731130,
+      "concurrent": {
+        "seconds": 0.0287695,
+        "window_cluster_wal_bytes": 429124.0,
+        "estimated_dead_tuples": 0.0,
+        "storage_reclaimed_bytes": 34455552.0,
+        "rows_removed": 40450.0,
+        "partitions_removed": 6.0
+      },
+      "tps": 149.756577,
+      "all": {
+        "p50": 2.016,
+        "p95": 9.443999999999999,
+        "p99": 36.766,
+        "samples": [
+          3023,
+          2957
+        ]
+      },
+      "overlap": [
+        {
+          "range_overlapping_cleanup": {
+            "n": 2,
+            "p50_ms": 4.282,
+            "p95_ms": 15.722,
+            "p99_ms": 15.722
+          },
+          "pending_overlapping_cleanup": {
+            "n": 4,
+            "p50_ms": 11.576,
+            "p95_ms": 19.295,
+            "p99_ms": 19.295
+          },
+          "partition_insert_overlapping_cleanup": {
+            "n": 1,
+            "p50_ms": 9.929,
+            "p95_ms": 9.929,
+            "p99_ms": 9.929
+          }
+        },
+        {
+          "range_overlapping_cleanup": {
+            "n": 1,
+            "p50_ms": 9.316,
+            "p95_ms": 9.316,
+            "p99_ms": 9.316
+          },
+          "partition_insert_overlapping_cleanup": {
+            "n": 1,
+            "p50_ms": 4.398,
+            "p95_ms": 4.398,
+            "p99_ms": 4.398
+          }
+        }
+      ],
+      "errors": 0,
+      "skips": 0
+    }
+  },
+  "pooling": {
+    "new": {
+      "p50": 43.864,
+      "p95": 133.978,
+      "p99": 233.221,
+      "successful_tps": 228.97234217026602,
+      "primary_cpu": 151.57916666666668,
+      "primary_peak_mib": 457.6,
+      "pgbouncer_cpu": null,
+      "pgbouncer_peak_mib": null,
+      "db_peak_conns": [
+        2,
+        17
+      ],
+      "errors": 0,
+      "drops": 818,
+      "completed": 9182,
+      "per_run_p99": [
+        112.79,
+        353.652
+      ]
+    },
+    "direct": {
+      "p50": 0.9045000000000001,
+      "p95": 1.9135,
+      "p99": 6.4985,
+      "successful_tps": 250.02514796021268,
+      "primary_cpu": 11.204166666666666,
+      "primary_peak_mib": 442.45000000000005,
+      "pgbouncer_cpu": null,
+      "pgbouncer_peak_mib": null,
+      "db_peak_conns": [
+        8,
+        5
+      ],
+      "errors": 0,
+      "drops": 0,
+      "completed": 10000,
+      "per_run_p99": [
+        9.997,
+        3.0
+      ]
+    },
+    "bouncer": {
+      "p50": 0.6505000000000001,
+      "p95": 1.2040000000000002,
+      "p99": 4.5954999999999995,
+      "successful_tps": 250.03675296204972,
+      "primary_cpu": 9.3025,
+      "primary_peak_mib": 441.25,
+      "pgbouncer_cpu": 6.7675,
+      "pgbouncer_peak_mib": 10.695,
+      "db_peak_conns": [
+        5,
+        7
+      ],
+      "errors": 0,
+      "drops": 0,
+      "completed": 10000,
+      "per_run_p99": [
+        1.679,
+        7.512
+      ]
+    }
+  },
+  "replicas": {
+    "primary": {
+      "all_http_tps": 430.0365080983929,
+      "primary_cpu": 24.019166666666667,
+      "primary_peak_mib": 1062.556,
+      "standby_cpu": null,
+      "standby_peak_mib": null,
+      "read": {
+        "p50": 1.333478,
+        "p95": 3.717829,
+        "p99": 6.4671475,
+        "samples": [
+          8001,
+          8001
+        ]
+      },
+      "write": {
+        "p50": 7.0144585,
+        "p95": 14.1326065,
+        "p99": 25.901598999999997,
+        "samples": [
+          301,
+          301
+        ]
+      },
+      "errors": 0,
+      "dropped": 0,
+      "replica_queries": 0,
+      "fallbacks": 0,
+      "lag_ms_max": null,
+      "lag_samples": 0,
+      "lag_bytes_max": null,
+      "visibility": []
+    },
+    "replica": {
+      "all_http_tps": 429.9421462506608,
+      "primary_cpu": 5.772,
+      "primary_peak_mib": 955.65,
+      "standby_cpu": 16.334,
+      "standby_peak_mib": 641.95,
+      "read": {
+        "p50": 0.88148125,
+        "p95": 2.0901325249999996,
+        "p99": 3.19505301,
+        "samples": [
+          8001,
+          8000
+        ]
+      },
+      "write": {
+        "p50": 5.942126,
+        "p95": 18.694876,
+        "p99": 28.209334,
+        "samples": [
+          301,
+          301
+        ]
+      },
+      "errors": 0,
+      "dropped": 0,
+      "replica_queries": 20065,
+      "fallbacks": 0,
+      "lag_ms_max": 11.285,
+      "lag_samples": 10,
+      "lag_bytes_max": 0,
+      "visibility": [
+        {
+          "paused_replica_version": 1,
+          "primary_version": 2,
+          "seconds_from_patch_ack_to_observation": 2.7344892999972217,
+          "seconds_from_resume_to_observation": 0.22656000000279164,
+          "notes": "Polling uses psql through Docker and includes transport overhead."
+        },
+        {
+          "paused_replica_version": 1,
+          "primary_version": 2,
+          "seconds_from_patch_ack_to_observation": 2.70969409999816,
+          "seconds_from_resume_to_observation": 0.2292604999965988,
+          "notes": "Polling uses psql through Docker and includes transport overhead."
+        }
+      ]
+    }
+  },
+  "sync": {
+    "fixture": {
+      "products": 500000,
+      "outbox": 87846,
+      "pending": 12000,
+      "checkpoint": 75848
+    },
+    "full_sync": {
+      "pgbench_elapsed_seconds": 22.13176992767405,
+      "rows_serialized": 4500000.0,
+      "acknowledged": 0.0,
+      "remaining_pending": 12000.0,
+      "rows_per_second": 203385.25,
+      "cluster_wal_bytes": 56.0,
+      "latency": {
+        "p50": 2319.58,
+        "p95": 3191.6495,
+        "p99": 3191.6495,
+        "samples": [
+          9,
+          9
+        ]
+      },
+      "plan": {
+        "planning_ms": 0.359,
+        "execution_ms": 2043.182,
+        "relation_scans": 1,
+        "node_types": [
+          "Aggregate",
+          "Gather",
+          "Aggregate",
+          "Seq Scan"
+        ],
+        "scan_output_rows": 500001
+      },
+      "rows_per_transaction": 500000.0,
+      "wal_per_row": 1.2444444444444445e-05
+    },
+    "flag": {
+      "pgbench_elapsed_seconds": 1.453491497392057,
+      "rows_serialized": 12000.0,
+      "acknowledged": 12000.0,
+      "remaining_pending": 0.0,
+      "rows_per_second": 8340.41245,
+      "cluster_wal_bytes": 68851728.0,
+      "latency": {
+        "p50": 11.0815,
+        "p95": 18.785,
+        "p99": 21.582,
+        "samples": [
+          120,
+          120
+        ]
+      },
+      "plan": {
+        "planning_ms": 1.306,
+        "execution_ms": 0.241,
+        "relation_scans": 1,
+        "node_types": [
+          "Limit",
+          "Index Scan"
+        ],
+        "scan_output_rows": 100
+      },
+      "rows_per_transaction": 100.0,
+      "wal_per_row": 5737.644
+    },
+    "watermark": {
+      "pgbench_elapsed_seconds": 0.1183900000356338,
+      "rows_serialized": 12000.0,
+      "acknowledged": 0.0,
+      "remaining_pending": 12000.0,
+      "rows_per_second": 121299.23995,
+      "cluster_wal_bytes": 0.0,
+      "latency": {
+        "p50": 0.8554999999999999,
+        "p95": 1.667,
+        "p99": 2.1005000000000003,
+        "samples": [
+          120,
+          120
+        ]
+      },
+      "plan": {
+        "planning_ms": 0.343,
+        "execution_ms": 0.088,
+        "relation_scans": 1,
+        "node_types": [
+          "Limit",
+          "Index Scan"
+        ],
+        "scan_output_rows": 100
+      },
+      "rows_per_transaction": 100.0,
+      "wal_per_row": 0.0
+    }
+  }
+}

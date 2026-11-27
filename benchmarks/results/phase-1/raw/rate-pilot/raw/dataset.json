@@ -1,0 +1,1203 @@
+{
+  "products": 1000000,
+  "first_id": 1,
+  "last_id": 1000000,
+  "in_stock": 772277,
+  "out_of_stock": 227723,
+  "product_fingerprint": "3001769943498514085959",
+  "categories": 128,
+  "brands": 100,
+  "outbox": 151694,
+  "pending": 10309,
+  "outbox_fingerprint": "1345621400597142903849",
+  "tuple_bytes_total": 373017304,
+  "json_bytes_total": 509297558,
+  "tuple_bytes_min": 360,
+  "tuple_bytes_max": 384,
+  "tuple_bytes_mean": 373.02,
+  "tuple_bytes_p50_p95_p99": [
+    376,
+    384,
+    384
+  ],
+  "json_bytes_min": 488,
+  "json_bytes_max": 524,
+  "json_bytes_mean": 509.3,
+  "json_bytes_p50_p95_p99": [
+    509,
+    517,
+    519
+  ],
+  "category_distribution": [
+    {
+      "id": 1,
+      "name": "Department 1",
+      "products": 0,
+      "in_stock": 0
+    },
+    {
+      "id": 2,
+      "name": "Department 2",
+      "products": 0,
+      "in_stock": 0
+    },
+    {
+      "id": 3,
+      "name": "Department 3",
+      "products": 0,
+      "in_stock": 0
+    },
+    {
+      "id": 4,
+      "name": "Department 4",
+      "products": 0,
+      "in_stock": 0
+    },
+    {
+      "id": 5,
+      "name": "Department 5",
+      "products": 0,
+      "in_stock": 0
+    },
+    {
+      "id": 6,
+      "name": "Department 6",
+      "products": 0,
+      "in_stock": 0
+    },
+    {
+      "id": 7,
+      "name": "Department 7",
+      "products": 0,
+      "in_stock": 0
+    },
+    {
+      "id": 8,
+      "name": "Department 8",
+      "products": 0,
+      "in_stock": 0
+    },
+    {
+      "id": 9,
+      "name": "Collection 9",
+      "products": 24999,
+      "in_stock": 19305
+    },
+    {
+      "id": 10,
+      "name": "Collection 10",
+      "products": 24999,
+      "in_stock": 19304
+    },
+    {
+      "id": 11,
+      "name": "Collection 11",
+      "products": 25000,
+      "in_stock": 19306
+    },
+    {
+      "id": 12,
+      "name": "Collection 12",
+      "products": 25000,
+      "in_stock": 19307
+    },
+    {
+      "id": 13,
+      "name": "Collection 13",
+      "products": 24999,
+      "in_stock": 19306
+    },
+    {
+      "id": 14,
+      "name": "Collection 14",
+      "products": 24999,
+      "in_stock": 19306
+    },
+    {
+      "id": 15,
+      "name": "Collection 15",
+      "products": 24999,
+      "in_stock": 19305
+    },
+    {
+      "id": 16,
+      "name": "Collection 16",
+      "products": 25000,
+      "in_stock": 19308
+    },
+    {
+      "id": 17,
+      "name": "Collection 17",
+      "products": 25000,
+      "in_stock": 19308
+    },
+    {
+      "id": 18,
+      "name": "Collection 18",
+      "products": 24999,
+      "in_stock": 19307
+    },
+    {
+      "id": 19,
+      "name": "Collection 19",
+      "products": 24999,
+      "in_stock": 19305
+    },
+    {
+      "id": 20,
+      "name": "Collection 20",
+      "products": 24999,
+      "in_stock": 19304
+    },
+    {
+      "id": 21,
+      "name": "Collection 21",
+      "products": 25001,
+      "in_stock": 19308
+    },
+    {
+      "id": 22,
+      "name": "Collection 22",
+      "products": 25000,
+      "in_stock": 19308
+    },
+    {
+      "id": 23,
+      "name": "Collection 23",
+      "products": 25000,
+      "in_stock": 19307
+    },
+    {
+      "id": 24,
+      "name": "Collection 24",
+      "products": 25001,
+      "in_stock": 19306
+    },
+    {
+      "id": 25,
+      "name": "Collection 25",
+      "products": 25001,
+      "in_stock": 19307
+    },
+    {
+      "id": 26,
+      "name": "Collection 26",
+      "products": 25002,
+      "in_stock": 19309
+    },
+    {
+      "id": 27,
+      "name": "Collection 27",
+      "products": 25001,
+      "in_stock": 19308
+    },
+    {
+      "id": 28,
+      "name": "Collection 28",
+      "products": 25001,
+      "in_stock": 19308
+    },
+    {
+      "id": 29,
+      "name": "Collection 29",
+      "products": 25000,
+      "in_stock": 19307
+    },
+    {
+      "id": 30,
+      "name": "Collection 30",
+      "products": 25001,
+      "in_stock": 19308
+    },
+    {
+      "id": 31,
+      "name": "Collection 31",
+      "products": 25001,
+      "in_stock": 19310
+    },
+    {
+      "id": 32,
+      "name": "Collection 32",
+      "products": 24999,
+      "in_stock": 19308
+    },
+    {
+      "id": 33,
+      "name": "Collection 33",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 34,
+      "name": "Collection 34",
+      "products": 4167,
+      "in_stock": 3219
+    },
+    {
+      "id": 35,
+      "name": "Collection 35",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 36,
+      "name": "Collection 36",
+      "products": 4166,
+      "in_stock": 3216
+    },
+    {
+      "id": 37,
+      "name": "Collection 37",
+      "products": 4168,
+      "in_stock": 3219
+    },
+    {
+      "id": 38,
+      "name": "Collection 38",
+      "products": 4166,
+      "in_stock": 3218
+    },
+    {
+      "id": 39,
+      "name": "Collection 39",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 40,
+      "name": "Collection 40",
+      "products": 4168,
+      "in_stock": 3218
+    },
+    {
+      "id": 41,
+      "name": "Collection 41",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 42,
+      "name": "Collection 42",
+      "products": 4167,
+      "in_stock": 3217
+    },
+    {
+      "id": 43,
+      "name": "Collection 43",
+      "products": 4167,
+      "in_stock": 3219
+    },
+    {
+      "id": 44,
+      "name": "Collection 44",
+      "products": 4167,
+      "in_stock": 3219
+    },
+    {
+      "id": 45,
+      "name": "Collection 45",
+      "products": 4167,
+      "in_stock": 3217
+    },
+    {
+      "id": 46,
+      "name": "Collection 46",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 47,
+      "name": "Collection 47",
+      "products": 4167,
+      "in_stock": 3219
+    },
+    {
+      "id": 48,
+      "name": "Collection 48",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 49,
+      "name": "Collection 49",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 50,
+      "name": "Collection 50",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 51,
+      "name": "Collection 51",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 52,
+      "name": "Collection 52",
+      "products": 4166,
+      "in_stock": 3218
+    },
+    {
+      "id": 53,
+      "name": "Collection 53",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 54,
+      "name": "Collection 54",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 55,
+      "name": "Collection 55",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 56,
+      "name": "Collection 56",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 57,
+      "name": "Collection 57",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 58,
+      "name": "Collection 58",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 59,
+      "name": "Collection 59",
+      "products": 4166,
+      "in_stock": 3218
+    },
+    {
+      "id": 60,
+      "name": "Collection 60",
+      "products": 4168,
+      "in_stock": 3219
+    },
+    {
+      "id": 61,
+      "name": "Collection 61",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 62,
+      "name": "Collection 62",
+      "products": 4166,
+      "in_stock": 3218
+    },
+    {
+      "id": 63,
+      "name": "Collection 63",
+      "products": 4168,
+      "in_stock": 3219
+    },
+    {
+      "id": 64,
+      "name": "Collection 64",
+      "products": 4166,
+      "in_stock": 3216
+    },
+    {
+      "id": 65,
+      "name": "Collection 65",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 66,
+      "name": "Collection 66",
+      "products": 4168,
+      "in_stock": 3218
+    },
+    {
+      "id": 67,
+      "name": "Collection 67",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 68,
+      "name": "Collection 68",
+      "products": 4167,
+      "in_stock": 3219
+    },
+    {
+      "id": 69,
+      "name": "Collection 69",
+      "products": 4166,
+      "in_stock": 3218
+    },
+    {
+      "id": 70,
+      "name": "Collection 70",
+      "products": 4167,
+      "in_stock": 3217
+    },
+    {
+      "id": 71,
+      "name": "Collection 71",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 72,
+      "name": "Collection 72",
+      "products": 4165,
+      "in_stock": 3217
+    },
+    {
+      "id": 73,
+      "name": "Collection 73",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 74,
+      "name": "Collection 74",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 75,
+      "name": "Collection 75",
+      "products": 4166,
+      "in_stock": 3218
+    },
+    {
+      "id": 76,
+      "name": "Collection 76",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 77,
+      "name": "Collection 77",
+      "products": 4166,
+      "in_stock": 3219
+    },
+    {
+      "id": 78,
+      "name": "Collection 78",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 79,
+      "name": "Collection 79",
+      "products": 4167,
+      "in_stock": 3217
+    },
+    {
+      "id": 80,
+      "name": "Collection 80",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 81,
+      "name": "Collection 81",
+      "products": 4167,
+      "in_stock": 3219
+    },
+    {
+      "id": 82,
+      "name": "Collection 82",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 83,
+      "name": "Collection 83",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 84,
+      "name": "Collection 84",
+      "products": 4167,
+      "in_stock": 3219
+    },
+    {
+      "id": 85,
+      "name": "Collection 85",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 86,
+      "name": "Collection 86",
+      "products": 4168,
+      "in_stock": 3218
+    },
+    {
+      "id": 87,
+      "name": "Collection 87",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 88,
+      "name": "Collection 88",
+      "products": 4166,
+      "in_stock": 3218
+    },
+    {
+      "id": 89,
+      "name": "Collection 89",
+      "products": 4167,
+      "in_stock": 3217
+    },
+    {
+      "id": 90,
+      "name": "Collection 90",
+      "products": 4166,
+      "in_stock": 3218
+    },
+    {
+      "id": 91,
+      "name": "Collection 91",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 92,
+      "name": "Collection 92",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 93,
+      "name": "Collection 93",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 94,
+      "name": "Collection 94",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 95,
+      "name": "Collection 95",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 96,
+      "name": "Collection 96",
+      "products": 4167,
+      "in_stock": 3219
+    },
+    {
+      "id": 97,
+      "name": "Collection 97",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 98,
+      "name": "Collection 98",
+      "products": 4165,
+      "in_stock": 3216
+    },
+    {
+      "id": 99,
+      "name": "Collection 99",
+      "products": 4167,
+      "in_stock": 3219
+    },
+    {
+      "id": 100,
+      "name": "Collection 100",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 101,
+      "name": "Collection 101",
+      "products": 4166,
+      "in_stock": 3216
+    },
+    {
+      "id": 102,
+      "name": "Collection 102",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 103,
+      "name": "Collection 103",
+      "products": 4166,
+      "in_stock": 3218
+    },
+    {
+      "id": 104,
+      "name": "Collection 104",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 105,
+      "name": "Collection 105",
+      "products": 4167,
+      "in_stock": 3219
+    },
+    {
+      "id": 106,
+      "name": "Collection 106",
+      "products": 4167,
+      "in_stock": 3219
+    },
+    {
+      "id": 107,
+      "name": "Collection 107",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 108,
+      "name": "Collection 108",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 109,
+      "name": "Collection 109",
+      "products": 4167,
+      "in_stock": 3219
+    },
+    {
+      "id": 110,
+      "name": "Collection 110",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 111,
+      "name": "Collection 111",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 112,
+      "name": "Collection 112",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 113,
+      "name": "Collection 113",
+      "products": 4167,
+      "in_stock": 3219
+    },
+    {
+      "id": 114,
+      "name": "Collection 114",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 115,
+      "name": "Collection 115",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 116,
+      "name": "Collection 116",
+      "products": 4167,
+      "in_stock": 3217
+    },
+    {
+      "id": 117,
+      "name": "Collection 117",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 118,
+      "name": "Collection 118",
+      "products": 4166,
+      "in_stock": 3218
+    },
+    {
+      "id": 119,
+      "name": "Collection 119",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 120,
+      "name": "Collection 120",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 121,
+      "name": "Collection 121",
+      "products": 4166,
+      "in_stock": 3218
+    },
+    {
+      "id": 122,
+      "name": "Collection 122",
+      "products": 4167,
+      "in_stock": 3219
+    },
+    {
+      "id": 123,
+      "name": "Collection 123",
+      "products": 4167,
+      "in_stock": 3217
+    },
+    {
+      "id": 124,
+      "name": "Collection 124",
+      "products": 4166,
+      "in_stock": 3218
+    },
+    {
+      "id": 125,
+      "name": "Collection 125",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 126,
+      "name": "Collection 126",
+      "products": 4167,
+      "in_stock": 3218
+    },
+    {
+      "id": 127,
+      "name": "Collection 127",
+      "products": 4166,
+      "in_stock": 3217
+    },
+    {
+      "id": 128,
+      "name": "Collection 128",
+      "products": 4167,
+      "in_stock": 3218
+    }
+  ],
+  "brand_distribution": [
+    {
+      "id": 1,
+      "products": 10083
+    },
+    {
+      "id": 2,
+      "products": 9918
+    },
+    {
+      "id": 3,
+      "products": 10080
+    },
+    {
+      "id": 4,
+      "products": 9920
+    },
+    {
+      "id": 5,
+      "products": 10083
+    },
+    {
+      "id": 6,
+      "products": 9917
+    },
+    {
+      "id": 7,
+      "products": 10080
+    },
+    {
+      "id": 8,
+      "products": 9922
+    },
+    {
+      "id": 9,
+      "products": 10080
+    },
+    {
+      "id": 10,
+      "products": 9917
+    },
+    {
+      "id": 11,
+      "products": 10083
+    },
+    {
+      "id": 12,
+      "products": 9920
+    },
+    {
+      "id": 13,
+      "products": 10080
+    },
+    {
+      "id": 14,
+      "products": 9918
+    },
+    {
+      "id": 15,
+      "products": 10084
+    },
+    {
+      "id": 16,
+      "products": 9917
+    },
+    {
+      "id": 17,
+      "products": 10080
+    },
+    {
+      "id": 18,
+      "products": 9921
+    },
+    {
+      "id": 19,
+      "products": 10082
+    },
+    {
+      "id": 20,
+      "products": 9917
+    },
+    {
+      "id": 21,
+      "products": 10081
+    },
+    {
+      "id": 22,
+      "products": 9922
+    },
+    {
+      "id": 23,
+      "products": 10079
+    },
+    {
+      "id": 24,
+      "products": 9917
+    },
+    {
+      "id": 25,
+      "products": 10084
+    },
+    {
+      "id": 26,
+      "products": 9919
+    },
+    {
+      "id": 27,
+      "products": 10080
+    },
+    {
+      "id": 28,
+      "products": 9919
+    },
+    {
+      "id": 29,
+      "products": 10084
+    },
+    {
+      "id": 30,
+      "products": 9916
+    },
+    {
+      "id": 31,
+      "products": 10080
+    },
+    {
+      "id": 32,
+      "products": 9922
+    },
+    {
+      "id": 33,
+      "products": 10081
+    },
+    {
+      "id": 34,
+      "products": 9917
+    },
+    {
+      "id": 35,
+      "products": 10082
+    },
+    {
+      "id": 36,
+      "products": 9921
+    },
+    {
+      "id": 37,
+      "products": 10079
+    },
+    {
+      "id": 38,
+      "products": 9917
+    },
+    {
+      "id": 39,
+      "products": 10084
+    },
+    {
+      "id": 40,
+      "products": 9918
+    },
+    {
+      "id": 41,
+      "products": 10080
+    },
+    {
+      "id": 42,
+      "products": 9920
+    },
+    {
+      "id": 43,
+      "products": 10083
+    },
+    {
+      "id": 44,
+      "products": 9916
+    },
+    {
+      "id": 45,
+      "products": 10080
+    },
+    {
+      "id": 46,
+      "products": 9922
+    },
+    {
+      "id": 47,
+      "products": 10080
+    },
+    {
+      "id": 48,
+      "products": 9917
+    },
+    {
+      "id": 49,
+      "products": 10083
+    },
+    {
+      "id": 50,
+      "products": 9920
+    },
+    {
+      "id": 51,
+      "products": 10079
+    },
+    {
+      "id": 52,
+      "products": 9918
+    },
+    {
+      "id": 53,
+      "products": 10084
+    },
+    {
+      "id": 54,
+      "products": 9917
+    },
+    {
+      "id": 55,
+      "products": 10080
+    },
+    {
+      "id": 56,
+      "products": 9921
+    },
+    {
+      "id": 57,
+      "products": 10082
+    },
+    {
+      "id": 58,
+      "products": 9916
+    },
+    {
+      "id": 59,
+      "products": 10081
+    },
+    {
+      "id": 60,
+      "products": 9921
+    },
+    {
+      "id": 61,
+      "products": 10080
+    },
+    {
+      "id": 62,
+      "products": 9917
+    },
+    {
+      "id": 63,
+      "products": 10084
+    },
+    {
+      "id": 64,
+      "products": 9919
+    },
+    {
+      "id": 65,
+      "products": 10079
+    },
+    {
+      "id": 66,
+      "products": 9919
+    },
+    {
+      "id": 67,
+      "products": 10083
+    },
+    {
+      "id": 68,
+      "products": 9917
+    },
+    {
+      "id": 69,
+      "products": 10080
+    },
+    {
+      "id": 70,
+      "products": 9922
+    },
+    {
+      "id": 71,
+      "products": 10081
+    },
+    {
+      "id": 72,
+      "products": 9916
+    },
+    {
+      "id": 73,
+      "products": 10082
+    },
+    {
+      "id": 74,
+      "products": 9920
+    },
+    {
+      "id": 75,
+      "products": 10080
+    },
+    {
+      "id": 76,
+      "products": 9918
+    },
+    {
+      "id": 77,
+      "products": 10084
+    },
+    {
+      "id": 78,
+      "products": 9918
+    },
+    {
+      "id": 79,
+      "products": 10079
+    },
+    {
+      "id": 80,
+      "products": 9920
+    },
+    {
+      "id": 81,
+      "products": 10082
+    },
+    {
+      "id": 82,
+      "products": 9917
+    },
+    {
+      "id": 83,
+      "products": 10081
+    },
+    {
+      "id": 84,
+      "products": 9922
+    },
+    {
+      "id": 85,
+      "products": 10080
+    },
+    {
+      "id": 86,
+      "products": 9916
+    },
+    {
+      "id": 87,
+      "products": 10083
+    },
+    {
+      "id": 88,
+      "products": 9919
+    },
+    {
+      "id": 89,
+      "products": 10080
+    },
+    {
+      "id": 90,
+      "products": 9919
+    },
+    {
+      "id": 91,
+      "products": 10084
+    },
+    {
+      "id": 92,
+      "products": 9917
+    },
+    {
+      "id": 93,
+      "products": 10079
+    },
+    {
+      "id": 94,
+      "products": 9921
+    },
+    {
+      "id": 95,
+      "products": 10081
+    },
+    {
+      "id": 96,
+      "products": 9917
+    },
+    {
+      "id": 97,
+      "products": 10082
+    },
+    {
+      "id": 98,
+      "products": 9921
+    },
+    {
+      "id": 99,
+      "products": 10080
+    },
+    {
+      "id": 100,
+      "products": 9917
+    }
+  ]
+}

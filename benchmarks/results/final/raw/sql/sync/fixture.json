@@ -1,0 +1,6 @@
+{
+  "products": 500000,
+  "outbox": 87846,
+  "pending": 12000,
+  "checkpoint": 75848
+}

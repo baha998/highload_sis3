@@ -1,0 +1,182 @@
+{
+  "utc_epoch": 1795802432.267393,
+  "arguments": {
+    "mode": "exploratory",
+    "project": "sis3-phase1",
+    "out": "benchmarks/results/phase-1",
+    "products": 1000000,
+    "rate": 8,
+    "clients": 8,
+    "warmup": 30,
+    "duration": 120,
+    "repeats": 3,
+    "pilot_rates": [
+      35,
+      50,
+      75
+    ],
+    "pilot_seconds": 7,
+    "closed_clients": 4,
+    "candidate_rate": 100,
+    "exploratory_warmup": 5,
+    "exploratory_duration": 18
+  },
+  "workloads": [
+    "lookup@48",
+    "list@8",
+    "stock@5",
+    "cursor@7",
+    "brand@12",
+    "outbox_pending@5",
+    "insert@5",
+    "update_price@5",
+    "update_description@5"
+  ],
+  "read_warmup": [
+    "lookup@48",
+    "list@8",
+    "stock@5",
+    "cursor@7",
+    "brand@12",
+    "outbox_pending@5"
+  ],
+  "pgbench_statement_timeout_seconds": 15,
+  "go": "go version go1.26.11 windows/amd64",
+  "postgres": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "pgbench": "pgbench (PostgreSQL) 17.12 (Debian 17.12-1.pgdg13+1)",
+  "compose": "Docker Compose version v5.4.0",
+  "docker_engine": {
+    "Platform": {
+      "Name": "Docker Desktop 4.88.0 (237115)"
+    },
+    "Version": "29.7.2",
+    "ApiVersion": "1.55",
+    "MinAPIVersion": "1.40",
+    "Os": "linux",
+    "Arch": "amd64",
+    "Components": [
+      {
+        "Name": "Engine",
+        "Version": "29.7.2",
+        "Details": {
+          "ApiVersion": "1.55",
+          "Arch": "amd64",
+          "BuildTime": "Wed Aug  5 18:28:36 2026",
+          "Experimental": "false",
+          "GitCommit": "6a43e3d",
+          "GoVersion": "go1.26.5",
+          "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+          "MinAPIVersion": "1.40",
+          "Module": "github.com/moby/moby/v2",
+          "ModuleVersion": "v2.0.0+unknown",
+          "Os": "linux"
+        }
+      },
+      {
+        "Name": "containerd",
+        "Version": "v2.3.3",
+        "Details": {
+          "GitCommit": "aad11006b869517fcd3009450b6f82da282e1a9b"
+        }
+      },
+      {
+        "Name": "runc",
+        "Version": "1.4.3",
+        "Details": {
+          "GitCommit": "v1.4.3-0-gbb14dabe"
+        }
+      },
+      {
+        "Name": "docker-init",
+        "Version": "0.19.0",
+        "Details": {
+          "GitCommit": "de40ad0"
+        }
+      }
+    ],
+    "GitCommit": "6a43e3d",
+    "GoVersion": "go1.26.5",
+    "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+    "BuildTime": "2026-08-05T18:28:36.000000000+00:00"
+  },
+  "docker_info": {
+    "NCPU": 12,
+    "MemTotal": 8257298432,
+    "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+    "OperatingSystem": "Docker Desktop (containerized)",
+    "Architecture": "x86_64"
+  },
+  "limits": [
+    {
+      "service": "bench",
+      "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "image": "postgres:17",
+      "cpu_nanos": 2000000000,
+      "memory_bytes": 1073741824,
+      "shm_bytes": 67108864,
+      "mounts": [
+        {
+          "name": null,
+          "destination": "/benchmarks"
+        },
+        {
+          "name": null,
+          "destination": "/migrations"
+        },
+        {
+          "name": "7f9058f06a59b50ad559ad096681b16848df9e866ec6b93ef061c56e17b9c32b",
+          "destination": "/var/lib/postgresql/data"
+        }
+      ]
+    },
+    {
+      "service": "primary",
+      "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "image": "postgres:17",
+      "cpu_nanos": 2000000000,
+      "memory_bytes": 2147483648,
+      "shm_bytes": 268435456,
+      "mounts": [
+        {
+          "name": "sis3-phase1_primary",
+          "destination": "/var/lib/postgresql/data"
+        },
+        {
+          "name": null,
+          "destination": "/docker-entrypoint-initdb.d/10-setup.sql"
+        },
+        {
+          "name": null,
+          "destination": "/docker-entrypoint-initdb.d/20-replication.sh"
+        }
+      ]
+    }
+  ],
+  "postgres_settings": "              name               |      setting       | unit |       source       \n---------------------------------+--------------------+------+--------------------\n autovacuum                      | on                 |      | default\n autovacuum_analyze_scale_factor | 0.1                |      | default\n autovacuum_vacuum_scale_factor  | 0.2                |      | default\n block_size                      | 8192               |      | default\n checkpoint_completion_target    | 0.9                |      | default\n checkpoint_timeout              | 300                | s    | default\n compute_query_id                | on                 |      | command line\n default_statistics_target       | 100                |      | default\n default_table_access_method     | heap               |      | default\n effective_cache_size            | 524288             | 8kB  | default\n enable_bitmapscan               | on                 |      | default\n enable_indexonlyscan            | on                 |      | default\n enable_indexscan                | on                 |      | default\n enable_seqscan                  | on                 |      | default\n fsync                           | on                 |      | default\n full_page_writes                | on                 |      | default\n jit                             | on                 |      | default\n lock_timeout                    | 1000               | ms   | user\n maintenance_work_mem            | 65536              | kB   | default\n max_connections                 | 120                |      | command line\n max_parallel_workers            | 8                  |      | default\n max_parallel_workers_per_gather | 2                  |      | default\n max_wal_size                    | 1024               | MB   | configuration file\n random_page_cost                | 4                  |      | default\n seq_page_cost                   | 1                  |      | default\n shared_buffers                  | 16384              | 8kB  | configuration file\n shared_preload_libraries        | pg_stat_statements |      | command line\n statement_timeout               | 2000               | ms   | user\n synchronous_commit              | on                 |      | default\n temp_buffers                    | 1024               | 8kB  | default\n track_io_timing                 | on                 |      | command line\n wal_compression                 | off                |      | default\n wal_keep_size                   | 512                | MB   | command line\n wal_level                       | replica            |      | command line\n work_mem                        | 4096               | kB   | default\n(35 rows)\n\n",
+  "storage": "Filesystem         1B-blocks        Used    Available Use% Mounted on\n/dev/sdf       1081101176832 47717740544 978391080960   5% /var/lib/postgresql/data\n",
+  "cpu": "model name\t: Intel(R) Core(TM) i5-10500H CPU @ 2.50GHz",
+  "source_sha256": {
+    "migrations\\001_catalog.sql": "7b8d79736553f1586ad7c3f5fe87b171e8f515dffc9624d5d7f3fa80a56b13b7",
+    "migrations\\002_workload_indexes.sql": "af33518bbed8a4a5b3c086b8c1bfb8b2ae78f9ab6e7292408835c340c03820c6",
+    "benchmarks\\sql\\workloads\\brand.sql": "6d74e22b6f39b39724d0988a05bd99632daab0310bc74b068cb10e4c7c01ffd2",
+    "benchmarks\\sql\\workloads\\covering_card.sql": "56117de459d5c99cb2015d6d04060569b9248eef041939dba614bf3d30755905",
+    "benchmarks\\sql\\workloads\\cursor.sql": "5a3c622dbf5ff9ebac5faa8f4f648fef2b567c512601d670c87fb76fc2e1f01d",
+    "benchmarks\\sql\\workloads\\flag.sql": "4495ede4a0d23a8e891f268fdb828a7f6f21ac5de21a76459b8834d2bd2b56d2",
+    "benchmarks\\sql\\workloads\\full_sync.sql": "81e6afff3d6d126a6be6db42c79fe793e9d88b664070744cc85f6d2870fc3201",
+    "benchmarks\\sql\\workloads\\insert.sql": "c86de1454fd9d0b196c76ec892aa06f8a510af45f34f335f7e240d49b7b28933",
+    "benchmarks\\sql\\workloads\\list.sql": "db04364fbbec58e64f4765d29d69bc4547ced26cdd282e24a0abe8ae4ee3a76d",
+    "benchmarks\\sql\\workloads\\lookup.sql": "1d30f1f7644a18e2baa24bf0d2251a748f9edbe3ba3937c182eb0f852c07b045",
+    "benchmarks\\sql\\workloads\\outbox_pending.sql": "1fda8403e990d0e3036e110be92e3f3215e8026d0dff51b53c4ac9aec8262835",
+    "benchmarks\\sql\\workloads\\partition_insert.sql": "fad9eefc0cc61106e40ceb5d25d64beebaccffc96f2663457d79fa92e9df643e",
+    "benchmarks\\sql\\workloads\\partition_update.sql": "44be811b7fa9a203dee5227bc145d5a9a96a556def56a814efef90a39c9db8cb",
+    "benchmarks\\sql\\workloads\\pending.sql": "de7fecf4b1a9cb693a01b54cccb5d0c2ef236690dd824fd5ed424c388f7ecd9b",
+    "benchmarks\\sql\\workloads\\range.sql": "39da1505cf7c036ff8470dc0e5c8eb26f2d797b59e0053ad93839b4daab1c0a0",
+    "benchmarks\\sql\\workloads\\stock.sql": "d5a141518d2f61b6dbc42ade27749e981b077a4795f2871256ac1835a6f2ab60",
+    "benchmarks\\sql\\workloads\\update_description.sql": "a45e5a28dbe591074b1f650a9c58124a467a1a52f6b48fc64ec24432185d674d",
+    "benchmarks\\sql\\workloads\\update_price.sql": "4f7af649ec80712b96caa8cfb60b88bc8295e224a5301335ad8253d33e0123eb",
+    "benchmarks\\sql\\workloads\\watermark.sql": "97034e0263f93e52175a95e1818da91f64d0d11a11161bc691624d8a32ebb2a4",
+    "benchmarks\\sql\\seed.sql": "a9caa92147e34334b570fd65631967a6f7f3489ea0fab60141764f0a82e3d0d9",
+    "benchmarks\\sql\\over_index.sql": "e46e1ecd840e5215a63a58826ee9a7614bf43e55e9bd1ca76b1e1c5e450b7d38",
+    "benchmarks\\scripts\\phase1.py": "04caedb7a81a593a6e64c9f8da4c8a416b2be736017d01f26549947ea84b5e8d"
+  }
+}

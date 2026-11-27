@@ -1,0 +1,286 @@
+{
+  "database_bytes": 758503091,
+  "relations": [
+    {
+      "name": "brands",
+      "heap_bytes": 8192,
+      "table_bytes": 49152,
+      "index_bytes": 32768,
+      "total_bytes": 81920,
+      "n_tup_ins": 0,
+      "n_tup_upd": 0,
+      "n_tup_hot_upd": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "name": "categories",
+      "heap_bytes": 8192,
+      "table_bytes": 49152,
+      "index_bytes": 32768,
+      "total_bytes": 81920,
+      "n_tup_ins": 0,
+      "n_tup_upd": 0,
+      "n_tup_hot_upd": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "name": "outbox",
+      "heap_bytes": 113008640,
+      "table_bytes": 113074176,
+      "index_bytes": 9560064,
+      "total_bytes": 122634240,
+      "n_tup_ins": 144,
+      "n_tup_upd": 0,
+      "n_tup_hot_upd": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "name": "products",
+      "heap_bytes": 390111232,
+      "table_bytes": 390250496,
+      "index_bytes": 237363200,
+      "total_bytes": 627613696,
+      "n_tup_ins": 47,
+      "n_tup_upd": 97,
+      "n_tup_hot_upd": 0,
+      "n_dead_tup": 97
+    }
+  ],
+  "indexes": [
+    {
+      "name": "brands_name_key",
+      "relation": "brands",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 16384,
+      "definition": "CREATE UNIQUE INDEX brands_name_key ON public.brands USING btree (name)",
+      "primary": false,
+      "unique": true
+    },
+    {
+      "name": "brands_pkey",
+      "relation": "brands",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 16384,
+      "definition": "CREATE UNIQUE INDEX brands_pkey ON public.brands USING btree (id)",
+      "primary": true,
+      "unique": true
+    },
+    {
+      "name": "categories_parent_id_name_key",
+      "relation": "categories",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 16384,
+      "definition": "CREATE UNIQUE INDEX categories_parent_id_name_key ON public.categories USING btree (parent_id, name) NULLS NOT DISTINCT",
+      "primary": false,
+      "unique": true
+    },
+    {
+      "name": "categories_pkey",
+      "relation": "categories",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 16384,
+      "definition": "CREATE UNIQUE INDEX categories_pkey ON public.categories USING btree (id)",
+      "primary": true,
+      "unique": true
+    },
+    {
+      "name": "outbox_extra_processed_idx",
+      "relation": "outbox",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 1073152,
+      "definition": "CREATE INDEX outbox_extra_processed_idx ON public.outbox USING btree (processed_at)",
+      "primary": false,
+      "unique": false
+    },
+    {
+      "name": "outbox_pending_idx",
+      "relation": "outbox",
+      "idx_scan": 60,
+      "idx_tup_read": 240,
+      "idx_tup_fetch": 240,
+      "bytes": 253952,
+      "definition": "CREATE INDEX outbox_pending_idx ON public.outbox USING btree (id) WHERE (processed_at IS NULL)",
+      "primary": false,
+      "unique": false
+    },
+    {
+      "name": "outbox_pkey",
+      "relation": "outbox",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 3432448,
+      "definition": "CREATE UNIQUE INDEX outbox_pkey ON public.outbox USING btree (id)",
+      "primary": true,
+      "unique": true
+    },
+    {
+      "name": "outbox_product_id_product_version_key",
+      "relation": "outbox",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 4800512,
+      "definition": "CREATE UNIQUE INDEX outbox_product_id_product_version_key ON public.outbox USING btree (product_id, product_version)",
+      "primary": false,
+      "unique": true
+    },
+    {
+      "name": "products_category_brand_price_idx",
+      "relation": "products",
+      "idx_scan": 129,
+      "idx_tup_read": 3396,
+      "idx_tup_fetch": 2423,
+      "bytes": 49700864,
+      "definition": "CREATE INDEX products_category_brand_price_idx ON public.products USING btree (category_id, brand_id, price, id)",
+      "primary": false,
+      "unique": false
+    },
+    {
+      "name": "products_category_price_idx",
+      "relation": "products",
+      "idx_scan": 125,
+      "idx_tup_read": 2625,
+      "idx_tup_fetch": 2625,
+      "bytes": 40591360,
+      "definition": "CREATE INDEX products_category_price_idx ON public.products USING btree (category_id, price, id)",
+      "primary": false,
+      "unique": false
+    },
+    {
+      "name": "products_category_stock_price_idx",
+      "relation": "products",
+      "idx_scan": 44,
+      "idx_tup_read": 924,
+      "idx_tup_fetch": 924,
+      "bytes": 31350784,
+      "definition": "CREATE INDEX products_category_stock_price_idx ON public.products USING btree (category_id, price, id) WHERE in_stock",
+      "primary": false,
+      "unique": false
+    },
+    {
+      "name": "products_extra_brand_idx",
+      "relation": "products",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 7020544,
+      "definition": "CREATE INDEX products_extra_brand_idx ON public.products USING btree (brand_id)",
+      "primary": false,
+      "unique": false
+    },
+    {
+      "name": "products_extra_category_idx",
+      "relation": "products",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 7004160,
+      "definition": "CREATE INDEX products_extra_category_idx ON public.products USING btree (category_id)",
+      "primary": false,
+      "unique": false
+    },
+    {
+      "name": "products_extra_price_idx",
+      "relation": "products",
+      "idx_scan": 129,
+      "idx_tup_read": 129,
+      "idx_tup_fetch": 0,
+      "bytes": 10993664,
+      "definition": "CREATE INDEX products_extra_price_idx ON public.products USING btree (price)",
+      "primary": false,
+      "unique": false
+    },
+    {
+      "name": "products_extra_stock_idx",
+      "relation": "products",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 6955008,
+      "definition": "CREATE INDEX products_extra_stock_idx ON public.products USING btree (in_stock)",
+      "primary": false,
+      "unique": false
+    },
+    {
+      "name": "products_extra_title_idx",
+      "relation": "products",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 7200768,
+      "definition": "CREATE INDEX products_extra_title_idx ON public.products USING btree (title)",
+      "primary": false,
+      "unique": false
+    },
+    {
+      "name": "products_extra_updated_idx",
+      "relation": "products",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 22487040,
+      "definition": "CREATE INDEX products_extra_updated_idx ON public.products USING btree (updated_at)",
+      "primary": false,
+      "unique": false
+    },
+    {
+      "name": "products_pkey",
+      "relation": "products",
+      "idx_scan": 705,
+      "idx_tup_read": 825,
+      "idx_tup_fetch": 705,
+      "bytes": 22487040,
+      "definition": "CREATE UNIQUE INDEX products_pkey ON public.products USING btree (id)",
+      "primary": true,
+      "unique": true
+    },
+    {
+      "name": "products_sku_key",
+      "relation": "products",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 31571968,
+      "definition": "CREATE UNIQUE INDEX products_sku_key ON public.products USING btree (sku)",
+      "primary": false,
+      "unique": true
+    }
+  ],
+  "pages": [
+    {
+      "name": "brands",
+      "relpages": 1,
+      "relallvisible": 1,
+      "reltuples": 100
+    },
+    {
+      "name": "categories",
+      "relpages": 1,
+      "relallvisible": 1,
+      "reltuples": 128
+    },
+    {
+      "name": "outbox",
+      "relpages": 13781,
+      "relallvisible": 13781,
+      "reltuples": 151694
+    },
+    {
+      "name": "products",
+      "relpages": 47613,
+      "relallvisible": 47613,
+      "reltuples": 1000000.0
+    }
+  ]
+}

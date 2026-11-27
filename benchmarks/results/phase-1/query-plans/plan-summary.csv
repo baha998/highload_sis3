@@ -1,0 +1,106 @@
+variant,query,planning_ms,execution_ms,source,shape,indexes,root_actual_rows,root_estimated_rows,shared_hits,shared_reads,heap_fetches,wal_bytes
+baseline,bitmap,0.269,49.725,query-plans/baseline/bitmap.json,Gather / Seq Scan,,30094,29959,1345,46268,0,0
+baseline,brand,0.302,52.537,query-plans/baseline/brand.json,Limit / Gather Merge / Sort / Seq Scan,,21,21,651,47036,0,0
+baseline,category-cold,0.32,55.133,query-plans/baseline/category-cold.json,Limit / Gather Merge / Sort / Seq Scan,,21,21,267,47420,0,0
+baseline,category-hot,0.254,54.666,query-plans/baseline/category-hot.json,Limit / Gather Merge / Sort / Seq Scan,,21,21,75,47612,0,0
+baseline,covering-card,0.267,54.606,query-plans/baseline/covering-card.json,Limit / Gather Merge / Sort / Seq Scan,,21,21,1227,46460,0,0
+baseline,covering-key,0.248,43.915,query-plans/baseline/covering-key.json,Limit / Gather Merge / Sort / Seq Scan,,21,21,1035,46652,0,0
+baseline,cursor,0.3,46.412,query-plans/baseline/cursor.json,Limit / Gather Merge / Sort / Seq Scan,,21,21,785,46844,0,0
+baseline,insert,0.182,1.962,query-plans/baseline/insert.json,ModifyTable / ModifyTable / Result / CTE Scan,,0,0,119,29,0,47308
+baseline,lookup,0.46,0.088,query-plans/baseline/lookup.json,Index Scan,products_pkey,1,1,3,4,0,0
+baseline,pending,0.387,0.082,query-plans/baseline/pending.json,Limit / Index Scan,outbox_pkey,4,4,0,8,0,0
+baseline,stock,0.293,45.863,query-plans/baseline/stock.json,Limit / Gather Merge / Sort / Seq Scan,,21,21,459,47228,0,0
+baseline,update_description,0.271,0.614,query-plans/baseline/update_description.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,113,0,0,1455
+baseline,update_price,0.283,0.669,query-plans/baseline/update_price.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,107,7,0,45870
+category-only,bitmap,0.338,3219.714,query-plans/category-only/bitmap.json,Bitmap Heap Scan / Bitmap Index Scan,products_category_price_idx,30094,31181,1506,24119,0,0
+category-only,brand,0.367,434.665,query-plans/category-only/brand.json,Limit / Index Scan,products_category_price_idx,21,21,35,3277,0,0
+category-only,category-cold,0.349,4.413,query-plans/category-only/category-cold.json,Limit / Index Scan,products_category_price_idx,21,21,4,23,0,0
+category-only,category-hot,0.292,3.912,query-plans/category-only/category-hot.json,Limit / Index Scan,products_category_price_idx,21,21,3,24,0,0
+category-only,covering-card,0.399,0.101,query-plans/category-only/covering-card.json,Limit / Index Scan,products_category_price_idx,21,21,27,0,0,0
+category-only,covering-key,0.278,0.721,query-plans/category-only/covering-key.json,Limit / Index Only Scan,products_category_price_idx,21,21,12,2,0,0
+category-only,cursor,0.305,4.586,query-plans/category-only/cursor.json,Limit / Index Scan,products_category_price_idx,21,21,2,22,0,0
+category-only,insert,0.119,10.064,query-plans/category-only/insert.json,ModifyTable / ModifyTable / Result / CTE Scan,,0,0,140,29,0,54773
+category-only,lookup,3.85,1.136,query-plans/category-only/lookup.json,Index Scan,products_pkey,1,1,3,4,0,0
+category-only,pending,2.464,0.953,query-plans/category-only/pending.json,Limit / Index Scan,outbox_pkey,4,4,0,8,0,0
+category-only,stock,0.773,1.676,query-plans/category-only/stock.json,Limit / Index Scan,products_category_price_idx,21,21,27,9,0,0
+category-only,update_description,0.399,0.628,query-plans/category-only/update_description.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,116,0,0,1535
+category-only,update_price,0.37,2.828,query-plans/category-only/update_price.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,105,12,0,53335
+covering-card,bitmap,0.463,115.717,query-plans/covering-card/bitmap.json,Bitmap Heap Scan / Bitmap Index Scan,products_category_price_idx,30094,31181,58,25567,0,0
+covering-card,brand,0.483,0.191,query-plans/covering-card/brand.json,Limit / Index Scan,products_category_brand_price_idx,21,21,3,30,0,0
+covering-card,category-cold,0.398,0.166,query-plans/covering-card/category-cold.json,Limit / Index Scan,products_category_price_idx,21,21,4,23,0,0
+covering-card,category-hot,0.4,0.148,query-plans/covering-card/category-hot.json,Limit / Index Scan,products_category_price_idx,21,21,3,24,0,0
+covering-card,covering-card-after-mvcc,0.057,0.032,query-plans/covering-card/covering-card-after-mvcc.json,Limit / Index Only Scan,products_covering_card_idx,21,21,70,0,42,0
+covering-card,covering-card,0.392,0.475,query-plans/covering-card/covering-card.json,Limit / Index Only Scan,products_covering_card_idx,21,21,11,3,0,0
+covering-card,covering-key,0.373,0.117,query-plans/covering-card/covering-key.json,Limit / Index Only Scan,products_category_price_idx,21,21,12,2,0,0
+covering-card,cursor,0.442,0.159,query-plans/covering-card/cursor.json,Limit / Index Scan,products_category_price_idx,21,21,2,22,0,0
+covering-card,insert,0.132,3.179,query-plans/covering-card/insert.json,ModifyTable / ModifyTable / Result / CTE Scan,,0,0,223,38,0,78525
+covering-card,lookup,1.076,0.089,query-plans/covering-card/lookup.json,Index Scan,products_pkey,1,1,3,4,0,0
+covering-card,pending,1.629,0.069,query-plans/covering-card/pending.json,Limit / Index Scan,outbox_pending_idx,4,4,0,6,0,0
+covering-card,stock,1.207,0.182,query-plans/covering-card/stock.json,Limit / Index Scan,products_category_stock_price_idx,21,21,18,9,0,0
+covering-card,update_description,0.419,0.769,query-plans/covering-card/update_description.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,140,0,0,1887
+covering-card,update_price,0.378,1.435,query-plans/covering-card/update_price.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,123,18,0,75798
+optimized,bitmap,0.466,372.716,query-plans/optimized/bitmap.json,Bitmap Heap Scan / Bitmap Index Scan,products_category_price_idx,30094,31181,58,25567,0,0
+optimized,brand,1.575,1.891,query-plans/optimized/brand.json,Limit / Index Scan,products_category_brand_price_idx,21,21,3,30,0,0
+optimized,category-cold,0.37,2.484,query-plans/optimized/category-cold.json,Limit / Index Scan,products_category_price_idx,21,21,4,23,0,0
+optimized,category-hot,0.361,2.145,query-plans/optimized/category-hot.json,Limit / Index Scan,products_category_price_idx,21,21,3,24,0,0
+optimized,covering-card,0.384,0.087,query-plans/optimized/covering-card.json,Limit / Index Scan,products_category_price_idx,21,21,27,0,0,0
+optimized,covering-key,0.335,0.076,query-plans/optimized/covering-key.json,Limit / Index Only Scan,products_category_price_idx,21,21,12,2,0,0
+optimized,cursor,0.386,1.305,query-plans/optimized/cursor.json,Limit / Index Scan,products_category_price_idx,21,21,2,22,0,0
+optimized,insert,0.153,8.349,query-plans/optimized/insert.json,ModifyTable / ModifyTable / Result / CTE Scan,,0,0,194,36,0,71048
+optimized,lookup,2.283,0.938,query-plans/optimized/lookup.json,Index Scan,products_pkey,1,1,3,4,0,0
+optimized,pending,2.342,0.089,query-plans/optimized/pending.json,Limit / Index Scan,outbox_pending_idx,4,4,0,6,0,0
+optimized,stock,0.997,0.493,query-plans/optimized/stock.json,Limit / Index Scan,products_category_stock_price_idx,21,21,18,9,0,0
+optimized,update_description,0.38,0.626,query-plans/optimized/update_description.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,137,0,0,1767
+optimized,update_price,0.358,2.48,query-plans/optimized/update_price.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,121,17,0,68341
+over-indexed,bitmap,0.568,372.314,query-plans/over-indexed/bitmap.json,Bitmap Heap Scan / Bitmap Index Scan,products_category_price_idx,30094,31181,58,25567,0,0
+over-indexed,brand,1.778,1.787,query-plans/over-indexed/brand.json,Limit / Index Scan,products_category_brand_price_idx,21,21,3,30,0,0
+over-indexed,category-cold,0.477,0.148,query-plans/over-indexed/category-cold.json,Limit / Index Scan,products_category_price_idx,21,21,4,23,0,0
+over-indexed,category-hot,0.467,0.793,query-plans/over-indexed/category-hot.json,Limit / Index Scan,products_category_price_idx,21,21,3,24,0,0
+over-indexed,covering-card,0.524,0.077,query-plans/over-indexed/covering-card.json,Limit / Index Scan,products_category_price_idx,21,21,27,0,0,0
+over-indexed,covering-key,0.444,1.654,query-plans/over-indexed/covering-key.json,Limit / Index Only Scan,products_category_price_idx,21,21,13,1,0,0
+over-indexed,cursor,0.487,1.514,query-plans/over-indexed/cursor.json,Limit / Index Scan,products_category_price_idx,21,21,2,22,0,0
+over-indexed,insert,0.127,9.454,query-plans/over-indexed/insert.json,ModifyTable / ModifyTable / Result / CTE Scan,,0,0,288,57,0,116483
+over-indexed,lookup,5.792,1.414,query-plans/over-indexed/lookup.json,Index Scan,products_pkey,1,1,3,4,0,0
+over-indexed,pending,4.01,0.077,query-plans/over-indexed/pending.json,Limit / Index Scan,outbox_pending_idx,4,4,0,6,0,0
+over-indexed,stock,0.823,0.462,query-plans/over-indexed/stock.json,Limit / Index Scan,products_category_stock_price_idx,21,21,18,9,0,0
+over-indexed,update_description,0.491,0.776,query-plans/over-indexed/update_description.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,169,0,0,2231
+over-indexed,update_price,0.519,3.049,query-plans/over-indexed/update_price.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,143,27,0,108671
+without-brand,bitmap,0.372,116.502,query-plans/without-brand/bitmap.json,Bitmap Heap Scan / Bitmap Index Scan,products_category_price_idx,30094,31181,1181,24444,0,0
+without-brand,brand,0.39,9.789,query-plans/without-brand/brand.json,Limit / Index Scan,products_category_stock_price_idx,21,21,26,2539,0,0
+without-brand,category-cold,0.344,0.162,query-plans/without-brand/category-cold.json,Limit / Index Scan,products_category_price_idx,21,21,4,23,0,0
+without-brand,category-hot,0.39,0.159,query-plans/without-brand/category-hot.json,Limit / Index Scan,products_category_price_idx,21,21,3,24,0,0
+without-brand,covering-card,0.304,0.079,query-plans/without-brand/covering-card.json,Limit / Index Scan,products_category_price_idx,21,21,27,0,0,0
+without-brand,covering-key,0.278,0.072,query-plans/without-brand/covering-key.json,Limit / Index Only Scan,products_category_price_idx,21,21,12,2,0,0
+without-brand,cursor,0.342,0.312,query-plans/without-brand/cursor.json,Limit / Index Scan,products_category_price_idx,21,21,2,22,0,0
+without-brand,insert,0.128,2.018,query-plans/without-brand/insert.json,ModifyTable / ModifyTable / Result / CTE Scan,,0,0,170,35,0,59287
+without-brand,lookup,0.554,0.099,query-plans/without-brand/lookup.json,Index Scan,products_pkey,1,1,3,4,0,0
+without-brand,pending,0.462,0.062,query-plans/without-brand/pending.json,Limit / Index Scan,outbox_pending_idx,4,4,0,6,0,0
+without-brand,stock,0.389,0.13,query-plans/without-brand/stock.json,Limit / Index Scan,products_category_stock_price_idx,21,21,18,9,0,0
+without-brand,update_description,0.373,0.684,query-plans/without-brand/update_description.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,134,0,0,1679
+without-brand,update_price,0.459,0.792,query-plans/without-brand/update_price.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,121,14,0,60864
+without-pending,bitmap,0.437,107.56,query-plans/without-pending/bitmap.json,Bitmap Heap Scan / Bitmap Index Scan,products_category_price_idx,30094,31181,58,25567,0,0
+without-pending,brand,0.414,0.184,query-plans/without-pending/brand.json,Limit / Index Scan,products_category_brand_price_idx,21,21,3,30,0,0
+without-pending,category-cold,0.406,0.179,query-plans/without-pending/category-cold.json,Limit / Index Scan,products_category_price_idx,21,21,4,23,0,0
+without-pending,category-hot,0.675,0.255,query-plans/without-pending/category-hot.json,Limit / Index Scan,products_category_price_idx,21,21,3,24,0,0
+without-pending,covering-card,0.369,0.08,query-plans/without-pending/covering-card.json,Limit / Index Scan,products_category_price_idx,21,21,27,0,0,0
+without-pending,covering-key,0.339,0.081,query-plans/without-pending/covering-key.json,Limit / Index Only Scan,products_category_price_idx,21,21,12,2,0,0
+without-pending,cursor,0.351,0.167,query-plans/without-pending/cursor.json,Limit / Index Scan,products_category_price_idx,21,21,2,22,0,0
+without-pending,insert,0.114,1.509,query-plans/without-pending/insert.json,ModifyTable / ModifyTable / Result / CTE Scan,,0,0,182,33,0,69715
+without-pending,lookup,0.485,0.076,query-plans/without-pending/lookup.json,Index Scan,products_pkey,1,1,3,4,0,0
+without-pending,pending,0.417,0.096,query-plans/without-pending/pending.json,Limit / Index Scan,outbox_pkey,4,4,0,8,0,0
+without-pending,stock,0.427,0.128,query-plans/without-pending/stock.json,Limit / Index Scan,products_category_stock_price_idx,21,21,18,9,0,0
+without-pending,update_description,0.361,0.644,query-plans/without-pending/update_description.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,122,0,0,1703
+without-pending,update_price,0.366,0.748,query-plans/without-pending/update_price.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,107,16,0,68277
+without-stock,bitmap,0.42,122.525,query-plans/without-stock/bitmap.json,Bitmap Heap Scan / Bitmap Index Scan,products_category_price_idx,30094,31181,58,25567,0,0
+without-stock,brand,0.342,0.178,query-plans/without-stock/brand.json,Limit / Index Scan,products_category_brand_price_idx,21,21,3,30,0,0
+without-stock,category-cold,0.329,0.172,query-plans/without-stock/category-cold.json,Limit / Index Scan,products_category_price_idx,21,21,4,23,0,0
+without-stock,category-hot,0.328,0.153,query-plans/without-stock/category-hot.json,Limit / Index Scan,products_category_price_idx,21,21,3,24,0,0
+without-stock,covering-card,0.29,0.081,query-plans/without-stock/covering-card.json,Limit / Index Scan,products_category_price_idx,21,21,27,0,0,0
+without-stock,covering-key,0.278,0.07,query-plans/without-stock/covering-key.json,Limit / Index Only Scan,products_category_price_idx,21,21,12,2,0,0
+without-stock,cursor,0.353,0.156,query-plans/without-stock/cursor.json,Limit / Index Scan,products_category_price_idx,21,21,2,22,0,0
+without-stock,insert,0.114,7.352,query-plans/without-stock/insert.json,ModifyTable / ModifyTable / Result / CTE Scan,,0,0,177,32,0,63583
+without-stock,lookup,0.432,0.081,query-plans/without-stock/lookup.json,Index Scan,products_pkey,1,1,3,4,0,0
+without-stock,pending,0.468,0.063,query-plans/without-stock/pending.json,Limit / Index Scan,outbox_pending_idx,4,4,0,6,0,0
+without-stock,stock,0.598,0.215,query-plans/without-stock/stock.json,Limit / Index Scan,products_category_price_idx,21,21,27,9,0,0
+without-stock,update_description,0.33,0.635,query-plans/without-stock/update_description.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,134,0,0,1687
+without-stock,update_price,0.327,3.381,query-plans/without-stock/update_price.json,ModifyTable / ModifyTable / Index Scan / CTE Scan,products_pkey,0,0,121,14,0,60876

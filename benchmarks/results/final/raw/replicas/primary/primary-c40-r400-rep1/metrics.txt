@@ -1,0 +1,284 @@
+# HELP catalog_db_acquire_duration_seconds pgx pool acquisition duration.
+# TYPE catalog_db_acquire_duration_seconds histogram
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="0.00025"} 10884
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="0.0005"} 10892
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="0.001"} 10897
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="0.0025"} 10900
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="0.005"} 10900
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="0.01"} 10903
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="0.02"} 10904
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="0.04"} 10906
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="0.08"} 10906
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="0.15"} 10906
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="0.3"} 10906
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="0.6"} 10906
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="1"} 10906
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="2"} 10906
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="5"} 10906
+catalog_db_acquire_duration_seconds_bucket{outcome="ok",pool="primary",le="+Inf"} 10906
+catalog_db_acquire_duration_seconds_sum{outcome="ok",pool="primary"} 0.2251508930000014
+catalog_db_acquire_duration_seconds_count{outcome="ok",pool="primary"} 10906
+# HELP catalog_db_pool_connections Pool connection counts.
+# TYPE catalog_db_pool_connections gauge
+catalog_db_pool_connections{pool="primary",state="acquired"} 0
+catalog_db_pool_connections{pool="primary",state="idle"} 6
+catalog_db_pool_connections{pool="primary",state="max"} 20
+catalog_db_pool_connections{pool="primary",state="total"} 6
+# HELP catalog_db_query_duration_seconds pgx query duration by pool and outcome.
+# TYPE catalog_db_query_duration_seconds histogram
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="0.00025"} 463
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="0.0005"} 3423
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="0.001"} 7976
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="0.0025"} 11192
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="0.005"} 11667
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="0.01"} 11796
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="0.02"} 11806
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="0.04"} 11808
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="0.08"} 11808
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="0.15"} 11808
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="0.3"} 11808
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="0.6"} 11808
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="1"} 11808
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="2"} 11808
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="5"} 11808
+catalog_db_query_duration_seconds_bucket{outcome="ok",pool="primary",le="+Inf"} 11808
+catalog_db_query_duration_seconds_sum{outcome="ok",pool="primary"} 11.814418840999995
+catalog_db_query_duration_seconds_count{outcome="ok",pool="primary"} 11808
+# HELP catalog_http_duration_seconds End-to-end server request duration.
+# TYPE catalog_http_duration_seconds histogram
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="0.00025"} 0
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="0.0005"} 0
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="0.001"} 0
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="0.0025"} 0
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="0.005"} 0
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="0.01"} 1
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="0.02"} 1
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="0.04"} 1
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="0.08"} 1
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="0.15"} 1
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="0.3"} 1
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="0.6"} 1
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="1"} 1
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="2"} 1
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="5"} 1
+catalog_http_duration_seconds_bucket{method="GET",route="GET /readyz",le="+Inf"} 1
+catalog_http_duration_seconds_sum{method="GET",route="GET /readyz"} 0.007374142
+catalog_http_duration_seconds_count{method="GET",route="GET /readyz"} 1
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="0.00025"} 0
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="0.0005"} 9
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="0.001"} 1565
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="0.0025"} 3518
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="0.005"} 3972
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="0.01"} 3997
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="0.02"} 4000
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="0.04"} 4001
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="0.08"} 4001
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="0.15"} 4001
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="0.3"} 4001
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="0.6"} 4001
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="1"} 4001
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="2"} 4001
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="5"} 4001
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/categories/{id}/products",le="+Inf"} 4001
+catalog_http_duration_seconds_sum{method="GET",route="GET /v1/categories/{id}/products"} 5.914263754000001
+catalog_http_duration_seconds_count{method="GET",route="GET /v1/categories/{id}/products"} 4001
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="0.00025"} 56
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="0.0005"} 1971
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="0.001"} 4507
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="0.0025"} 6171
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="0.005"} 6282
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="0.01"} 6298
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="0.02"} 6300
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="0.04"} 6302
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="0.08"} 6302
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="0.15"} 6302
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="0.3"} 6302
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="0.6"} 6302
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="1"} 6302
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="2"} 6302
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="5"} 6302
+catalog_http_duration_seconds_bucket{method="GET",route="GET /v1/products/{id}",le="+Inf"} 6302
+catalog_http_duration_seconds_sum{method="GET",route="GET /v1/products/{id}"} 5.538089061999983
+catalog_http_duration_seconds_count{method="GET",route="GET /v1/products/{id}"} 6302
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="0.00025"} 0
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="0.0005"} 0
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="0.001"} 0
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="0.0025"} 0
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="0.005"} 58
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="0.01"} 246
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="0.02"} 299
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="0.04"} 301
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="0.08"} 301
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="0.15"} 301
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="0.3"} 301
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="0.6"} 301
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="1"} 301
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="2"} 301
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="5"} 301
+catalog_http_duration_seconds_bucket{method="PATCH",route="PATCH /v1/products/{id}",le="+Inf"} 301
+catalog_http_duration_seconds_sum{method="PATCH",route="PATCH /v1/products/{id}"} 2.352744181999999
+catalog_http_duration_seconds_count{method="PATCH",route="PATCH /v1/products/{id}"} 301
+# HELP catalog_http_requests_total HTTP requests by matched route, method and status.
+# TYPE catalog_http_requests_total counter
+catalog_http_requests_total{method="GET",route="GET /readyz",status="200"} 1
+catalog_http_requests_total{method="GET",route="GET /v1/categories/{id}/products",status="200"} 4001
+catalog_http_requests_total{method="GET",route="GET /v1/products/{id}",status="200"} 6302
+catalog_http_requests_total{method="PATCH",route="PATCH /v1/products/{id}",status="200"} 301
+# HELP catalog_outbox_pending Events without a successful acknowledgement.
+# TYPE catalog_outbox_pending gauge
+catalog_outbox_pending 0
+# HELP catalog_outbox_process_duration_seconds One outbox processing attempt.
+# TYPE catalog_outbox_process_duration_seconds histogram
+catalog_outbox_process_duration_seconds_bucket{le="0.00025"} 0
+catalog_outbox_process_duration_seconds_bucket{le="0.0005"} 0
+catalog_outbox_process_duration_seconds_bucket{le="0.001"} 0
+catalog_outbox_process_duration_seconds_bucket{le="0.0025"} 0
+catalog_outbox_process_duration_seconds_bucket{le="0.005"} 0
+catalog_outbox_process_duration_seconds_bucket{le="0.01"} 0
+catalog_outbox_process_duration_seconds_bucket{le="0.02"} 0
+catalog_outbox_process_duration_seconds_bucket{le="0.04"} 0
+catalog_outbox_process_duration_seconds_bucket{le="0.08"} 0
+catalog_outbox_process_duration_seconds_bucket{le="0.15"} 0
+catalog_outbox_process_duration_seconds_bucket{le="0.3"} 0
+catalog_outbox_process_duration_seconds_bucket{le="0.6"} 0
+catalog_outbox_process_duration_seconds_bucket{le="1"} 0
+catalog_outbox_process_duration_seconds_bucket{le="2"} 0
+catalog_outbox_process_duration_seconds_bucket{le="5"} 0
+catalog_outbox_process_duration_seconds_bucket{le="+Inf"} 0
+catalog_outbox_process_duration_seconds_sum 0
+catalog_outbox_process_duration_seconds_count 0
+# HELP catalog_outbox_retries_total Failed index attempts scheduled for retry.
+# TYPE catalog_outbox_retries_total counter
+catalog_outbox_retries_total 0
+# HELP catalog_replica_fallback_total Reads routed to primary due to replica health or an error.
+# TYPE catalog_replica_fallback_total counter
+catalog_replica_fallback_total 0
+# HELP catalog_replica_healthy Replica accepted for eventual reads.
+# TYPE catalog_replica_healthy gauge
+catalog_replica_healthy 0
+# HELP catalog_replication_backlog_bytes WAL bytes received but not yet replayed.
+# TYPE catalog_replication_backlog_bytes gauge
+catalog_replication_backlog_bytes 0
+# HELP catalog_replication_lag_seconds Time since last replay while received WAL is outstanding.
+# TYPE catalog_replication_lag_seconds gauge
+catalog_replication_lag_seconds 0
+# HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.
+# TYPE go_gc_duration_seconds summary
+go_gc_duration_seconds{quantile="0"} 4.4803e-05
+go_gc_duration_seconds{quantile="0.25"} 6.5504e-05
+go_gc_duration_seconds{quantile="0.5"} 0.000109506
+go_gc_duration_seconds{quantile="0.75"} 0.00018021
+go_gc_duration_seconds{quantile="1"} 0.001038664
+go_gc_duration_seconds_sum 0.022276229
+go_gc_duration_seconds_count 153
+# HELP go_gc_gogc_percent Heap size target percentage configured by the user, otherwise 100. This value is set by the GOGC environment variable, and the runtime/debug.SetGCPercent function. Sourced from /gc/gogc:percent.
+# TYPE go_gc_gogc_percent gauge
+go_gc_gogc_percent 100
+# HELP go_gc_gomemlimit_bytes Go runtime memory limit configured by the user, otherwise math.MaxInt64. This value is set by the GOMEMLIMIT environment variable, and the runtime/debug.SetMemoryLimit function. Sourced from /gc/gomemlimit:bytes.
+# TYPE go_gc_gomemlimit_bytes gauge
+go_gc_gomemlimit_bytes 9.223372036854776e+18
+# HELP go_goroutines Number of goroutines that currently exist.
+# TYPE go_goroutines gauge
+go_goroutines 11
+# HELP go_info Information about the Go environment.
+# TYPE go_info gauge
+go_info{version="go1.26.11"} 1
+# HELP go_memstats_alloc_bytes Number of bytes allocated in heap and currently in use. Equals to /memory/classes/heap/objects:bytes.
+# TYPE go_memstats_alloc_bytes gauge
+go_memstats_alloc_bytes 2.53484e+06
+# HELP go_memstats_alloc_bytes_total Total number of bytes allocated in heap until now, even if released already. Equals to /gc/heap/allocs:bytes.
+# TYPE go_memstats_alloc_bytes_total counter
+go_memstats_alloc_bytes_total 2.96074584e+08
+# HELP go_memstats_buck_hash_sys_bytes Number of bytes used by the profiling bucket hash table. Equals to /memory/classes/profiling/buckets:bytes.
+# TYPE go_memstats_buck_hash_sys_bytes gauge
+go_memstats_buck_hash_sys_bytes 1.444572e+06
+# HELP go_memstats_frees_total Total number of heap objects frees. Equals to /gc/heap/frees:objects + /gc/heap/tiny/allocs:objects.
+# TYPE go_memstats_frees_total counter
+go_memstats_frees_total 4.588151e+06
+# HELP go_memstats_gc_sys_bytes Number of bytes used for garbage collection system metadata. Equals to /memory/classes/metadata/other:bytes.
+# TYPE go_memstats_gc_sys_bytes gauge
+go_memstats_gc_sys_bytes 3.14136e+06
+# HELP go_memstats_heap_alloc_bytes Number of heap bytes allocated and currently in use, same as go_memstats_alloc_bytes. Equals to /memory/classes/heap/objects:bytes.
+# TYPE go_memstats_heap_alloc_bytes gauge
+go_memstats_heap_alloc_bytes 2.53484e+06
+# HELP go_memstats_heap_idle_bytes Number of heap bytes waiting to be used. Equals to /memory/classes/heap/released:bytes + /memory/classes/heap/free:bytes.
+# TYPE go_memstats_heap_idle_bytes gauge
+go_memstats_heap_idle_bytes 6.733824e+06
+# HELP go_memstats_heap_inuse_bytes Number of heap bytes that are in use. Equals to /memory/classes/heap/objects:bytes + /memory/classes/heap/unused:bytes
+# TYPE go_memstats_heap_inuse_bytes gauge
+go_memstats_heap_inuse_bytes 4.66944e+06
+# HELP go_memstats_heap_objects Number of currently allocated objects. Equals to /gc/heap/objects:objects.
+# TYPE go_memstats_heap_objects gauge
+go_memstats_heap_objects 16052
+# HELP go_memstats_heap_released_bytes Number of heap bytes released to OS. Equals to /memory/classes/heap/released:bytes.
+# TYPE go_memstats_heap_released_bytes gauge
+go_memstats_heap_released_bytes 5.44768e+06
+# HELP go_memstats_heap_sys_bytes Number of heap bytes obtained from system. Equals to /memory/classes/heap/objects:bytes + /memory/classes/heap/unused:bytes + /memory/classes/heap/released:bytes + /memory/classes/heap/free:bytes.
+# TYPE go_memstats_heap_sys_bytes gauge
+go_memstats_heap_sys_bytes 1.1403264e+07
+# HELP go_memstats_last_gc_time_seconds Number of seconds since 1970 of last garbage collection.
+# TYPE go_memstats_last_gc_time_seconds gauge
+go_memstats_last_gc_time_seconds 1.7958098497118194e+09
+# HELP go_memstats_mallocs_total Total number of heap objects allocated, both live and gc-ed. Semantically a counter version for go_memstats_heap_objects gauge. Equals to /gc/heap/allocs:objects + /gc/heap/tiny/allocs:objects.
+# TYPE go_memstats_mallocs_total counter
+go_memstats_mallocs_total 4.604203e+06
+# HELP go_memstats_mcache_inuse_bytes Number of bytes in use by mcache structures. Equals to /memory/classes/metadata/mcache/inuse:bytes.
+# TYPE go_memstats_mcache_inuse_bytes gauge
+go_memstats_mcache_inuse_bytes 4592
+# HELP go_memstats_mcache_sys_bytes Number of bytes used for mcache structures obtained from system. Equals to /memory/classes/metadata/mcache/inuse:bytes + /memory/classes/metadata/mcache/free:bytes.
+# TYPE go_memstats_mcache_sys_bytes gauge
+go_memstats_mcache_sys_bytes 16072
+# HELP go_memstats_mspan_inuse_bytes Number of bytes in use by mspan structures. Equals to /memory/classes/metadata/mspan/inuse:bytes.
+# TYPE go_memstats_mspan_inuse_bytes gauge
+go_memstats_mspan_inuse_bytes 104960
+# HELP go_memstats_mspan_sys_bytes Number of bytes used for mspan structures obtained from system. Equals to /memory/classes/metadata/mspan/inuse:bytes + /memory/classes/metadata/mspan/free:bytes.
+# TYPE go_memstats_mspan_sys_bytes gauge
+go_memstats_mspan_sys_bytes 114240
+# HELP go_memstats_next_gc_bytes Number of heap bytes when next garbage collection will take place. Equals to /gc/heap/goal:bytes.
+# TYPE go_memstats_next_gc_bytes gauge
+go_memstats_next_gc_bytes 4.223858e+06
+# HELP go_memstats_other_sys_bytes Number of bytes used for other system allocations. Equals to /memory/classes/other:bytes.
+# TYPE go_memstats_other_sys_bytes gauge
+go_memstats_other_sys_bytes 631348
+# HELP go_memstats_stack_inuse_bytes Number of bytes obtained from system for stack allocator in non-CGO environments. Equals to /memory/classes/heap/stacks:bytes.
+# TYPE go_memstats_stack_inuse_bytes gauge
+go_memstats_stack_inuse_bytes 1.179648e+06
+# HELP go_memstats_stack_sys_bytes Number of bytes obtained from system for stack allocator. Equals to /memory/classes/heap/stacks:bytes + /memory/classes/os-stacks:bytes.
+# TYPE go_memstats_stack_sys_bytes gauge
+go_memstats_stack_sys_bytes 1.179648e+06
+# HELP go_memstats_sys_bytes Number of bytes obtained from system. Equals to /memory/classes/total:byte.
+# TYPE go_memstats_sys_bytes gauge
+go_memstats_sys_bytes 1.7930504e+07
+# HELP go_sched_gomaxprocs_threads The current runtime.GOMAXPROCS setting, or the number of operating system threads that can execute user-level Go code simultaneously. Sourced from /sched/gomaxprocs:threads.
+# TYPE go_sched_gomaxprocs_threads gauge
+go_sched_gomaxprocs_threads 2
+# HELP go_threads Number of OS threads created.
+# TYPE go_threads gauge
+go_threads 9
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 10.91
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 1.048576e+06
+# HELP process_network_receive_bytes_total Number of bytes received by the process over the network.
+# TYPE process_network_receive_bytes_total counter
+process_network_receive_bytes_total 4.0803112e+07
+# HELP process_network_transmit_bytes_total Number of bytes sent by the process over the network.
+# TYPE process_network_transmit_bytes_total counter
+process_network_transmit_bytes_total 4.7112046e+07
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 14
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 2.2335488e+07
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79580982068e+09
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 1.310543872e+09
+# HELP process_virtual_memory_max_bytes Maximum amount of virtual memory available in bytes.
+# TYPE process_virtual_memory_max_bytes gauge
+process_virtual_memory_max_bytes 1.8446744073709552e+19

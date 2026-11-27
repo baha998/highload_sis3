@@ -1,0 +1,61 @@
+   current_database    |                                                       version                                                        | database_bytes 
+-----------------------+----------------------------------------------------------------------------------------------------------------------+----------------
+ sis3_34a30dffaf7a4807 | PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit |        9442995
+(1 row)
+
+  relname   | n_live_tup | n_dead_tup | n_tup_upd | n_tup_hot_upd | hot_pct | heap_bytes | index_bytes | total_bytes 
+------------+------------+------------+-----------+---------------+---------+------------+-------------+-------------
+ brands     |        200 |          0 |         0 |             0 |         |       8192 |       32768 |       81920
+ categories |        256 |          0 |         0 |             0 |         |       8192 |       32768 |       81920
+ outbox     |        302 |          0 |         0 |             0 |         |     106496 |       65536 |      212992
+ products   |       2000 |          0 |         0 |             0 |         |     376832 |      524288 |      942080
+(4 rows)
+
+ products 
+----------
+     1000
+(1 row)
+
+ categories 
+------------
+        128
+(1 row)
+
+ brands 
+--------
+    100
+(1 row)
+
+ outbox_rows | pending 
+-------------+---------
+         151 |      10
+(1 row)
+
+ schemaname |  relname   |             indexrelname              | idx_scan | bytes 
+------------+------------+---------------------------------------+----------+-------
+ public     | brands     | brands_name_key                       |        0 | 16384
+ public     | brands     | brands_pkey                           |     1000 | 16384
+ public     | categories | categories_parent_id_name_key         |        0 | 16384
+ public     | categories | categories_pkey                       |     1120 | 16384
+ public     | outbox     | outbox_extra_processed_idx            |        0 | 16384
+ public     | outbox     | outbox_pending_idx                    |        0 | 16384
+ public     | outbox     | outbox_pkey                           |        0 | 16384
+ public     | outbox     | outbox_product_id_product_version_key |        0 | 16384
+ public     | products   | products_category_brand_price_idx     |        0 | 90112
+ public     | products   | products_category_price_idx           |        0 | 73728
+ public     | products   | products_category_stock_price_idx     |        0 | 57344
+ public     | products   | products_extra_brand_idx              |        0 | 32768
+ public     | products   | products_extra_category_idx           |        0 | 32768
+ public     | products   | products_extra_price_idx              |        0 | 57344
+ public     | products   | products_extra_stock_idx              |        0 | 16384
+ public     | products   | products_extra_title_idx              |        0 | 16384
+ public     | products   | products_extra_updated_idx            |        0 | 57344
+ public     | products   | products_pkey                         |      152 | 40960
+ public     | products   | products_sku_key                      |        0 | 49152
+(19 rows)
+
+ pg_current_wal_insert_lsn | wal_records | wal_fpi | wal_bytes 
+---------------------------+-------------+---------+-----------
+ 0/885E580                 |      123603 |   18908 | 102323193
+(1 row)
+

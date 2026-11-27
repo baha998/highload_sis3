@@ -1,0 +1,54 @@
+   current_database    |                                                       version                                                        | database_bytes 
+-----------------------+----------------------------------------------------------------------------------------------------------------------+----------------
+ sis3_a6ca905e2d8e4ff3 | PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit |      371971763
+(1 row)
+
+  relname   | n_live_tup | n_dead_tup | n_tup_upd | n_tup_hot_upd | hot_pct | heap_bytes | index_bytes | total_bytes 
+------------+------------+------------+-----------+---------------+---------+------------+-------------+-------------
+ brands     |          0 |          0 |         0 |             0 |         |       8192 |       32768 |       81920
+ categories |          0 |          0 |         0 |             0 |         |       8192 |       32768 |       81920
+ outbox     |          0 |          0 |         0 |             0 |         |   56410112 |     4251648 |    60710912
+ products   |          0 |          0 |         0 |             0 |         |  194994176 |   107888640 |   302964736
+(4 rows)
+
+ products 
+----------
+   500000
+(1 row)
+
+ categories 
+------------
+        128
+(1 row)
+
+ brands 
+--------
+    100
+(1 row)
+
+ outbox_rows | pending 
+-------------+---------
+       75846 |    5154
+(1 row)
+
+ schemaname |  relname   |             indexrelname              | idx_scan |  bytes   
+------------+------------+---------------------------------------+----------+----------
+ public     | brands     | brands_name_key                       |        0 |    16384
+ public     | brands     | brands_pkey                           |        0 |    16384
+ public     | categories | categories_parent_id_name_key         |        0 |    16384
+ public     | categories | categories_pkey                       |        0 |    16384
+ public     | outbox     | outbox_pending_idx                    |        0 |   131072
+ public     | outbox     | outbox_pkey                           |        0 |  1720320
+ public     | outbox     | outbox_product_id_product_version_key |        0 |  2400256
+ public     | products   | products_category_brand_price_idx     |        0 | 33202176
+ public     | products   | products_category_price_idx           |        0 | 26755072
+ public     | products   | products_category_stock_price_idx     |        0 | 20889600
+ public     | products   | products_pkey                         |        0 | 11255808
+ public     | products   | products_sku_key                      |        0 | 15785984
+(12 rows)
+
+ pg_current_wal_insert_lsn | wal_records | wal_fpi | wal_bytes  
+---------------------------+-------------+---------+------------
+ 1/2F014288                |    21837903 |  217940 | 4994868711
+(1 row)
+

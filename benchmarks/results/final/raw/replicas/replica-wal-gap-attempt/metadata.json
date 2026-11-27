@@ -1,0 +1,108 @@
+{
+  "utc": "2026-11-27T20:04:53.346614+00:00",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "host_cpu_logical": 12,
+  "docker": {
+    "ServerVersion": "29.7.2",
+    "OperatingSystem": "Docker Desktop (containerized)",
+    "Architecture": "x86_64",
+    "NCPU": 12,
+    "MemTotal": 8257286144
+  },
+  "parameters": {
+    "command": "api",
+    "project": "sis3-final",
+    "out": "benchmarks/results/final/raw/replicas/replica",
+    "products": 500000,
+    "warmup": 5,
+    "duration": 20,
+    "repeats": 2,
+    "clients": [
+      40
+    ],
+    "rates": [
+      400
+    ],
+    "variants": [
+      "baseline",
+      "optimized",
+      "over"
+    ],
+    "workloads": [
+      "lookup",
+      "list",
+      "brand",
+      "stock",
+      "mix",
+      "insert",
+      "update_price",
+      "update_description"
+    ],
+    "layouts": [
+      "ordinary",
+      "daily",
+      "weekly"
+    ],
+    "modes": [
+      "new",
+      "direct",
+      "bouncer"
+    ],
+    "pool_sizes": [
+      10,
+      20,
+      40,
+      80
+    ],
+    "app_pool": 20,
+    "primary_port": 55472,
+    "bouncer_port": 56472,
+    "index_seed": false,
+    "cases": [
+      "replica"
+    ],
+    "api_port": 8087,
+    "write_rps": 15,
+    "max_vus": 80,
+    "index_wait": 7200,
+    "pause_seconds": 2.0
+  },
+  "pg_settings": "                                                       version                                                        \n----------------------------------------------------------------------------------------------------------------------\n PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\n(1 row)\n\n           name           |      setting       | unit |       source       \n--------------------------+--------------------+------+--------------------\n autovacuum               | on                 |      | default\n checkpoint_timeout       | 300                | s    | default\n effective_cache_size     | 524288             | 8kB  | default\n max_connections          | 120                |      | command line\n random_page_cost         | 4                  |      | default\n shared_buffers           | 16384              | 8kB  | configuration file\n shared_preload_libraries | pg_stat_statements |      | command line\n synchronous_commit       | on                 |      | default\n track_io_timing          | on                 |      | command line\n wal_level                | replica            |      | command line\n work_mem                 | 4096               | kB   | default\n(11 rows)\n\n",
+  "containers_at_start": [
+    {
+      "service": "api",
+      "reference": "sis3-final-api",
+      "image_id": "sha256:f1fb8b200c2ea5fdeb92470230fa480577844c243f32bd37eae46dc3498588e3",
+      "cpu_nanos": 2000000000,
+      "memory_bytes": 536870912
+    },
+    {
+      "service": "bench",
+      "reference": "postgres:17",
+      "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "cpu_nanos": 2000000000,
+      "memory_bytes": 1073741824
+    },
+    {
+      "service": "pgbouncer",
+      "reference": "sis3-final-pgbouncer",
+      "image_id": "sha256:190f153dc38e714d73f19be48612e92c0e6481bee128657493c8af151e2a3af0",
+      "cpu_nanos": 1000000000,
+      "memory_bytes": 268435456
+    },
+    {
+      "service": "primary",
+      "reference": "postgres:17",
+      "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "cpu_nanos": 2000000000,
+      "memory_bytes": 2147483648
+    },
+    {
+      "service": "standby",
+      "reference": "postgres:17",
+      "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "cpu_nanos": 2000000000,
+      "memory_bytes": 2147483648
+    }
+  ]
+}

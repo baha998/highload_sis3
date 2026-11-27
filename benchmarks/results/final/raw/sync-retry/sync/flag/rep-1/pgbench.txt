@@ -1,0 +1,16 @@
+pgbench: setting random seed to 3722
+pgbench (17.12 (Debian 17.12-1.pgdg13+1))
+transaction type: /benchmarks/sql/workloads/flag.sql
+scaling factor: 1
+query mode: extended
+number of clients: 1
+number of threads: 1
+maximum number of tries: 1
+number of transactions per client: 120
+number of transactions actually processed: 120/120
+number of failed transactions: 0 (0.000%)
+number of serialization failures: 0 (0.000%)
+number of deadlock failures: 0 (0.000%)
+latency average = 10.894 ms
+initial connection time = 10.471 ms
+tps = 91.795684 (without initial connection time)

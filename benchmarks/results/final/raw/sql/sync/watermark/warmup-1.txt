@@ -1,0 +1,14 @@
+pgbench: setting random seed to 771
+pgbench (17.12 (Debian 17.12-1.pgdg13+1))
+transaction type: /benchmarks/sql/workloads/watermark.sql
+scaling factor: 1
+query mode: extended
+number of clients: 1
+number of threads: 1
+maximum number of tries: 1
+duration: 5 s
+number of transactions actually processed: 5199
+number of failed transactions: 0 (0.000%)
+latency average = 0.960 ms
+initial connection time = 9.081 ms
+tps = 1041.336179 (without initial connection time)

@@ -1,0 +1,10 @@
+=== RUN   TestUnsafeWatermarkSkipsLateCommit
+--- PASS: TestUnsafeWatermarkSkipsLateCommit (0.32s)
+=== RUN   TestPartitionRetentionSafety
+--- PASS: TestPartitionRetentionSafety (0.43s)
+=== RUN   TestReplicaRouting
+--- PASS: TestReplicaRouting (0.54s)
+=== RUN   TestPgBouncerCompatibility
+--- PASS: TestPgBouncerCompatibility (0.20s)
+PASS
+ok  	product-catalog/tests/integration	1.684s

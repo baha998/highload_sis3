@@ -1,0 +1,32 @@
+standby-1  | 2026-11-27 20:06:44.603 UTC [533] LOG:  started streaming WAL from primary at 0/6E000000 on timeline 1
+standby-1  | 2026-11-27 20:06:44.603 UTC [533] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 00000001000000000000006E has already been removed
+standby-1  | 2026-11-27 20:06:44.603 UTC [16] LOG:  waiting for WAL to become available at 0/6E002000
+api-1      | {"time":"2026-11-27T20:05:23.172291494Z","level":"INFO","msg":"catalog API listening","addr":":8080"}
+standby-1  | 2026-11-27 20:06:49.596 UTC [549] LOG:  started streaming WAL from primary at 0/6E000000 on timeline 1
+standby-1  | 2026-11-27 20:06:49.597 UTC [549] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 00000001000000000000006E has already been removed
+standby-1  | 2026-11-27 20:06:49.597 UTC [16] LOG:  waiting for WAL to become available at 0/6E002000
+standby-1  | 2026-11-27 20:06:54.601 UTC [574] LOG:  started streaming WAL from primary at 0/6E000000 on timeline 1
+api-1      | {"time":"2026-11-27T20:05:23.179741011Z","level":"WARN","msg":"replica unavailable","error":"failed to connect to `user=catalog database=sis3_6232692f25f14468`: 172.28.0.4:5432 (standby): server error: FATAL: database \"sis3_6232692f25f14468\" does not exist (SQLSTATE 3D000)"}
+standby-1  | 2026-11-27 20:06:54.602 UTC [574] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 00000001000000000000006E has already been removed
+standby-1  | 2026-11-27 20:06:54.602 UTC [16] LOG:  waiting for WAL to become available at 0/6E002000
+standby-1  | 2026-11-27 20:06:59.596 UTC [591] LOG:  started streaming WAL from primary at 0/6E000000 on timeline 1
+standby-1  | 2026-11-27 20:06:59.596 UTC [591] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 00000001000000000000006E has already been removed
+standby-1  | 2026-11-27 20:06:59.596 UTC [16] LOG:  waiting for WAL to become available at 0/6E002000
+standby-1  | 2026-11-27 20:07:04.621 UTC [609] LOG:  started streaming WAL from primary at 0/6E000000 on timeline 1
+standby-1  | 2026-11-27 20:07:04.621 UTC [609] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 00000001000000000000006E has already been removed
+standby-1  | 2026-11-27 20:07:04.628 UTC [16] LOG:  waiting for WAL to become available at 0/6E002000
+standby-1  | 2026-11-27 20:07:09.602 UTC [634] LOG:  started streaming WAL from primary at 0/6E000000 on timeline 1
+standby-1  | 2026-11-27 20:07:09.602 UTC [634] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 00000001000000000000006E has already been removed
+standby-1  | 2026-11-27 20:07:09.603 UTC [16] LOG:  waiting for WAL to become available at 0/6E002000
+standby-1  | 2026-11-27 20:07:14.605 UTC [651] LOG:  started streaming WAL from primary at 0/6E000000 on timeline 1
+standby-1  | 2026-11-27 20:07:14.605 UTC [651] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 00000001000000000000006E has already been removed
+standby-1  | 2026-11-27 20:07:14.605 UTC [16] LOG:  waiting for WAL to become available at 0/6E002000
+standby-1  | 2026-11-27 20:07:19.605 UTC [676] LOG:  started streaming WAL from primary at 0/6E000000 on timeline 1
+standby-1  | 2026-11-27 20:07:19.605 UTC [676] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 00000001000000000000006E has already been removed
+standby-1  | 2026-11-27 20:07:19.605 UTC [16] LOG:  waiting for WAL to become available at 0/6E002000
+standby-1  | 2026-11-27 20:07:24.646 UTC [693] LOG:  started streaming WAL from primary at 0/6E000000 on timeline 1
+standby-1  | 2026-11-27 20:07:24.647 UTC [693] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 00000001000000000000006E has already been removed
+standby-1  | 2026-11-27 20:07:24.647 UTC [16] LOG:  waiting for WAL to become available at 0/6E002000
+standby-1  | 2026-11-27 20:07:29.640 UTC [710] LOG:  started streaming WAL from primary at 0/6E000000 on timeline 1
+standby-1  | 2026-11-27 20:07:29.640 UTC [710] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 00000001000000000000006E has already been removed
+standby-1  | 2026-11-27 20:07:29.641 UTC [16] LOG:  waiting for WAL to become available at 0/6E002000

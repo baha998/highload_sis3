@@ -1,0 +1,23 @@
+{
+  "variant": "optimized",
+  "scenario": "candidate-high-fixed",
+  "rep": 1,
+  "rate": 100,
+  "warmup_seconds": 5,
+  "configured_seconds": 18,
+  "clients": 8,
+  "seed": 43191,
+  "workloads": [
+    "lookup@48",
+    "list@8",
+    "stock@5",
+    "cursor@7",
+    "brand@12",
+    "outbox_pending@5",
+    "insert@5",
+    "update_price@5",
+    "update_description@5"
+  ],
+  "db": "sis3_3af83700fff0422b",
+  "before_bytes": 695555763
+}

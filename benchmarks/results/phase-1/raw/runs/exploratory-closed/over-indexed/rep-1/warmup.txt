@@ -1,0 +1,50 @@
+pgbench: setting random seed to 43181
+pgbench (17.12 (Debian 17.12-1.pgdg13+1))
+transaction type: multiple scripts
+scaling factor: 1
+query mode: extended
+number of clients: 4
+number of threads: 4
+maximum number of tries: 1
+duration: 5 s
+number of transactions actually processed: 24688
+number of failed transactions: 0 (0.000%)
+latency average = 0.816 ms
+initial connection time = 18.522 ms
+tps = 4902.562367 (without initial connection time)
+SQL script 1: /benchmarks/sql/workloads/lookup.sql
+ - weight: 48 (targets 56.5% of total)
+ - 13985 transactions (56.6% of total, tps = 2777.152248)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 0.651 ms
+ - latency stddev = 3.247 ms
+SQL script 2: /benchmarks/sql/workloads/list.sql
+ - weight: 8 (targets 9.4% of total)
+ - 2369 transactions (9.6% of total, tps = 470.437875)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 0.835 ms
+ - latency stddev = 3.258 ms
+SQL script 3: /benchmarks/sql/workloads/stock.sql
+ - weight: 5 (targets 5.9% of total)
+ - 1429 transactions (5.8% of total, tps = 283.771939)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 0.809 ms
+ - latency stddev = 2.759 ms
+SQL script 4: /benchmarks/sql/workloads/cursor.sql
+ - weight: 7 (targets 8.2% of total)
+ - 2007 transactions (8.1% of total, tps = 398.551631)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 1.156 ms
+ - latency stddev = 4.075 ms
+SQL script 5: /benchmarks/sql/workloads/brand.sql
+ - weight: 12 (targets 14.1% of total)
+ - 3451 transactions (14.0% of total, tps = 685.302282)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 1.234 ms
+ - latency stddev = 3.850 ms
+SQL script 6: /benchmarks/sql/workloads/outbox_pending.sql
+ - weight: 5 (targets 5.9% of total)
+ - 1388 transactions (5.6% of total, tps = 275.630127)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 0.626 ms
+ - latency stddev = 2.482 ms

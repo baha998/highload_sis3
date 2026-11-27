@@ -1,0 +1,175 @@
+name: sis3-catalog
+x-postgres: &postgres
+  image: postgres:17
+  shm_size: 256m
+x-local-db: &local-db postgres://catalog:catalog@primary:5432/catalog?sslmode=disable
+x-app-env: &app-env
+  PRIMARY_DATABASE_URL: ${COMPOSE_PRIMARY_DATABASE_URL:-postgres://catalog:catalog@primary:5432/catalog?sslmode=disable}
+  REPLICA_DATABASE_URL: ${COMPOSE_REPLICA_DATABASE_URL:-}
+  REPLICA_FALLBACK: ${REPLICA_FALLBACK:-true}
+  DB_POOL_SIZE: ${DB_POOL_SIZE:-20}
+  DB_TIMEOUT: ${DB_TIMEOUT:-800ms}
+  REDIS_URL: ${COMPOSE_REDIS_URL:-}
+  CACHE_KEY_NAMESPACE: ${CACHE_KEY_NAMESPACE:-catalog}
+  CACHE_TTL: ${CACHE_TTL:-30s}
+  REPLICA_MAX_LAG: ${REPLICA_MAX_LAG:-2s}
+  ELASTICSEARCH_URL: ${COMPOSE_ELASTICSEARCH_URL:-}
+  ELASTICSEARCH_INDEX: ${ELASTICSEARCH_INDEX:-catalog-products-v1}
+  INDEXER_WORKERS: ${INDEXER_WORKERS:-4}
+
+services:
+  primary:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: catalog
+      POSTGRES_PASSWORD: catalog
+      POSTGRES_DB: catalog
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - compute_query_id=on
+      - -c
+      - track_io_timing=on
+      - -c
+      - wal_level=replica
+      - -c
+      - max_wal_senders=8
+      - -c
+      - wal_keep_size=512MB
+      - -c
+      - timezone=UTC
+      - -c
+      - max_connections=120
+    ports:
+      - "127.0.0.1:${PG_PRIMARY_PORT:-55432}:5432"
+    volumes:
+      - primary:/var/lib/postgresql/data
+      - ./deployments/postgres/10-setup.sql:/docker-entrypoint-initdb.d/10-setup.sql:ro
+      - ./deployments/postgres/20-replication.sh:/docker-entrypoint-initdb.d/20-replication.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h localhost -U catalog -d catalog"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  migrate:
+    build: .
+    command: ["/app/catalogctl", "migrate"]
+    environment:
+      PRIMARY_DATABASE_URL: *local-db
+      MIGRATION_TARGET: ${MIGRATION_TARGET:-2}
+    depends_on:
+      primary:
+        condition: service_healthy
+  api:
+    build: .
+    environment: *app-env
+    ports:
+      - "127.0.0.1:${CATALOG_PORT:-8080}:8080"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  standby:
+    <<: *postgres
+    profiles: ["replica"]
+    environment:
+      PGDATA: /var/lib/postgresql/catalog/data
+    entrypoint: ["/bin/sh","/standby.sh"]
+    ports:
+      - "127.0.0.1:${PG_STANDBY_PORT:-55433}:5432"
+    volumes:
+      - standby:/var/lib/postgresql/catalog
+      - ./deployments/postgres/standby.sh:/standby.sh:ro
+    depends_on:
+      primary:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h localhost -U catalog -d catalog"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  pgbouncer:
+    build: deployments/pgbouncer
+    profiles: ["pooler"]
+    user: postgres
+    command: ["/etc/catalog/pgbouncer.ini"]
+    volumes:
+      - ./deployments/pgbouncer:/etc/catalog:ro
+    ports:
+      - "127.0.0.1:${PGBOUNCER_PORT:-56432}:6432"
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h localhost -p 6432 -U catalog -d catalog"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+    depends_on:
+      primary:
+        condition: service_healthy
+  redis:
+    image: redis:7.4-alpine
+    profiles: ["search"]
+    command: ["redis-server","--maxmemory","128mb","--maxmemory-policy","allkeys-lfu","--save","","--appendonly","no"]
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.0
+    profiles: ["search"]
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      node.store.allow_mmap: "false"
+      ES_JAVA_OPTS: "-Xms768m -Xmx768m"
+    ports:
+      - "127.0.0.1:${ELASTICSEARCH_PORT:-59200}:9200"
+    volumes:
+      - elasticsearch:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL","curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=2s' >/dev/null"]
+      interval: 5s
+      timeout: 4s
+      retries: 40
+  indexer:
+    build: .
+    command: ["/app/indexer"]
+    profiles: ["search"]
+    environment:
+      <<: *app-env
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+  bench:
+    image: postgres:17
+    profiles: ["bench"]
+    entrypoint: ["sleep","infinity"]
+    volumes:
+      - ./benchmarks:/benchmarks:ro
+      - ./migrations:/migrations:ro
+  k6:
+    image: grafana/k6:1.2.3
+    profiles: ["bench"]
+    volumes:
+      - ./benchmarks/k6:/benchmarks:ro
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: ["monitoring"]
+    volumes:
+      - ./deployments/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+  grafana:
+    image: grafana/grafana:12.1.0
+    profiles: ["monitoring"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: catalog-lab
+    volumes:
+      - ./deployments/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deployments/grafana/dashboard:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  primary:
+  standby:
+  elasticsearch:

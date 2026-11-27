@@ -1,0 +1,18 @@
+{
+  "completed": 4990,
+  "dropped": 10,
+  "elapsed_seconds": 20.0037709,
+  "errors": 0,
+  "mode": "new",
+  "latency_us": {
+    "p50_ms": 8.41,
+    "p95_ms": 65.877,
+    "p99_ms": 112.79
+  },
+  "acquire_us": {
+    "p50_ms": 5.824,
+    "p95_ms": 56.482,
+    "p99_ms": 106.255
+  },
+  "successful_tps": 249.45296689035766
+}

@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+/docs/course/
+.local/
+*.exe
+__pycache__/
+benchmarks/results/*
+!benchmarks/results/README.md
+!benchmarks/results/smoke-plans/
+!benchmarks/results/smoke-plans/**
+!benchmarks/results/phase-1/
+!benchmarks/results/phase-1/**
+!benchmarks/results/final/
+!benchmarks/results/final/**
+benchmarks/results/final/**/*.exe
+benchmarks/results/final/raw/pooling/poolbench

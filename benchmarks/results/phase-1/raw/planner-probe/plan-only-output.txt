@@ -1,0 +1,311 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.42,
+      "Total Cost": 112.67,
+      "Plan Rows": 21,
+      "Plan Width": 340,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "products_category_brand_price_idx",
+          "Relation Name": "products",
+          "Alias": "products",
+          "Startup Cost": 0.42,
+          "Total Cost": 700.60,
+          "Plan Rows": 131,
+          "Plan Width": 340,
+          "Index Cond": "((category_id = 9) AND (brand_id = 2) AND (price >= 500) AND (price <= 100000))",
+          "Filter": "in_stock"
+        }
+      ]
+    }
+  }
+]
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.42,
+      "Total Cost": 112.67,
+      "Plan Rows": 21,
+      "Plan Width": 340,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "products_category_brand_price_idx",
+          "Relation Name": "products",
+          "Alias": "products",
+          "Startup Cost": 0.42,
+          "Total Cost": 700.60,
+          "Plan Rows": 131,
+          "Plan Width": 340,
+          "Index Cond": "((category_id = 9) AND (brand_id = 2) AND (price >= 500) AND (price <= 100000))",
+          "Filter": "in_stock"
+        }
+      ]
+    }
+  }
+]
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.42,
+      "Total Cost": 112.67,
+      "Plan Rows": 21,
+      "Plan Width": 340,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "products_category_brand_price_idx",
+          "Relation Name": "products",
+          "Alias": "products",
+          "Startup Cost": 0.42,
+          "Total Cost": 700.60,
+          "Plan Rows": 131,
+          "Plan Width": 340,
+          "Index Cond": "((category_id = 9) AND (brand_id = 2) AND (price >= 500) AND (price <= 100000))",
+          "Filter": "in_stock"
+        }
+      ]
+    }
+  }
+]
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.42,
+      "Total Cost": 112.67,
+      "Plan Rows": 21,
+      "Plan Width": 340,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "products_category_brand_price_idx",
+          "Relation Name": "products",
+          "Alias": "products",
+          "Startup Cost": 0.42,
+          "Total Cost": 700.60,
+          "Plan Rows": 131,
+          "Plan Width": 340,
+          "Index Cond": "((category_id = 9) AND (brand_id = 2) AND (price >= 500) AND (price <= 100000))",
+          "Filter": "in_stock"
+        }
+      ]
+    }
+  }
+]
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.42,
+      "Total Cost": 112.67,
+      "Plan Rows": 21,
+      "Plan Width": 340,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "products_category_brand_price_idx",
+          "Relation Name": "products",
+          "Alias": "products",
+          "Startup Cost": 0.42,
+          "Total Cost": 700.60,
+          "Plan Rows": 131,
+          "Plan Width": 340,
+          "Index Cond": "((category_id = 9) AND (brand_id = 2) AND (price >= 500) AND (price <= 100000))",
+          "Filter": "in_stock"
+        }
+      ]
+    }
+  }
+]
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.42,
+      "Total Cost": 112.67,
+      "Plan Rows": 21,
+      "Plan Width": 340,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "products_category_brand_price_idx",
+          "Relation Name": "products",
+          "Alias": "products",
+          "Startup Cost": 0.42,
+          "Total Cost": 700.60,
+          "Plan Rows": 131,
+          "Plan Width": 340,
+          "Index Cond": "((category_id = 9) AND (brand_id = 2) AND (price >= 500) AND (price <= 100000))",
+          "Filter": "in_stock"
+        }
+      ]
+    }
+  }
+]
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.42,
+      "Total Cost": 112.67,
+      "Plan Rows": 21,
+      "Plan Width": 340,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "products_category_brand_price_idx",
+          "Relation Name": "products",
+          "Alias": "products",
+          "Startup Cost": 0.42,
+          "Total Cost": 700.60,
+          "Plan Rows": 131,
+          "Plan Width": 340,
+          "Index Cond": "((category_id = 9) AND (brand_id = 2) AND (price >= 500) AND (price <= 100000))",
+          "Filter": "in_stock"
+        }
+      ]
+    }
+  }
+]
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.42,
+      "Total Cost": 112.67,
+      "Plan Rows": 21,
+      "Plan Width": 340,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "products_category_brand_price_idx",
+          "Relation Name": "products",
+          "Alias": "products",
+          "Startup Cost": 0.42,
+          "Total Cost": 700.60,
+          "Plan Rows": 131,
+          "Plan Width": 340,
+          "Index Cond": "((category_id = 9) AND (brand_id = 2) AND (price >= 500) AND (price <= 100000))",
+          "Filter": "in_stock"
+        }
+      ]
+    }
+  }
+]
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.42,
+      "Total Cost": 112.67,
+      "Plan Rows": 21,
+      "Plan Width": 340,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "products_category_brand_price_idx",
+          "Relation Name": "products",
+          "Alias": "products",
+          "Startup Cost": 0.42,
+          "Total Cost": 700.60,
+          "Plan Rows": 131,
+          "Plan Width": 340,
+          "Index Cond": "((category_id = 9) AND (brand_id = 2) AND (price >= 500) AND (price <= 100000))",
+          "Filter": "in_stock"
+        }
+      ]
+    }
+  }
+]
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.42,
+      "Total Cost": 112.67,
+      "Plan Rows": 21,
+      "Plan Width": 340,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "products_category_brand_price_idx",
+          "Relation Name": "products",
+          "Alias": "products",
+          "Startup Cost": 0.42,
+          "Total Cost": 700.60,
+          "Plan Rows": 131,
+          "Plan Width": 340,
+          "Index Cond": "((category_id = 9) AND (brand_id = 2) AND (price >= 500) AND (price <= 100000))",
+          "Filter": "in_stock"
+        }
+      ]
+    }
+  }
+]
+

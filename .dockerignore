@@ -1,0 +1,7 @@
+.git
+.env
+.local
+docs
+benchmarks
+deployments
+tests

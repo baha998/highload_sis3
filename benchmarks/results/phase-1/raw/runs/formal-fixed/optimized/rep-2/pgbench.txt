@@ -1,0 +1,146 @@
+pgbench: setting random seed to 43192
+pgbench (17.12 (Debian 17.12-1.pgdg13+1))
+progress: 10.0 s, 8.6 tps, lat 5.275 ms stddev 7.472, 0 failed, lag 0.216 ms, 0 skipped
+progress: 20.0 s, 8.0 tps, lat 4.349 ms stddev 3.786, 0 failed, lag 0.261 ms, 0 skipped
+progress: 30.0 s, 7.8 tps, lat 4.333 ms stddev 4.124, 0 failed, lag 0.231 ms, 0 skipped
+progress: 40.0 s, 8.3 tps, lat 3.745 ms stddev 3.656, 0 failed, lag 0.307 ms, 0 skipped
+progress: 50.0 s, 6.1 tps, lat 3.678 ms stddev 4.366, 0 failed, lag 0.184 ms, 0 skipped
+progress: 60.0 s, 8.1 tps, lat 3.467 ms stddev 4.227, 0 failed, lag 0.232 ms, 0 skipped
+progress: 70.0 s, 7.7 tps, lat 2.288 ms stddev 2.030, 0 failed, lag 0.163 ms, 0 skipped
+progress: 80.0 s, 8.6 tps, lat 2.001 ms stddev 1.599, 0 failed, lag 0.133 ms, 0 skipped
+progress: 90.0 s, 7.3 tps, lat 2.445 ms stddev 2.232, 0 failed, lag 0.176 ms, 0 skipped
+progress: 100.0 s, 5.7 tps, lat 4.212 ms stddev 3.793, 0 failed, lag 0.231 ms, 0 skipped
+progress: 110.0 s, 6.9 tps, lat 3.942 ms stddev 4.332, 0 failed, lag 0.210 ms, 0 skipped
+transaction type: multiple scripts
+scaling factor: 1
+query mode: extended
+number of clients: 8
+number of threads: 8
+maximum number of tries: 1
+duration: 120 s
+number of transactions actually processed: 901
+number of failed transactions: 0 (0.000%)
+number of serialization failures: 0 (0.000%)
+number of deadlock failures: 0 (0.000%)
+number of transactions skipped: 0 (0.000%)
+number of transactions above the 1000.0 ms latency limit: 0/901 (0.000%)
+latency average = 3.575 ms
+latency stddev = 4.181 ms
+rate limit schedule lag: avg 0.211 (max 7.705) ms
+initial connection time = 16.700 ms
+tps = 7.520577 (without initial connection time)
+SQL script 1: /benchmarks/sql/workloads/lookup.sql
+ - weight: 48 (targets 48.0% of total)
+ - 437 transactions (48.5% of total, tps = 3.647605)
+ - number of failed transactions: 0 (0.000%)
+ - number of serialization failures: 0 (0.000%)
+ - number of deadlock failures: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 1.522 ms
+ - latency stddev = 1.291 ms
+ - statement latencies in milliseconds and failures:
+         0.014           0  \set id 1+permute(random_zipfian(1,:products,1.15)-1,:products,77141)
+         1.288           0  SELECT * FROM products WHERE id=:id;
+SQL script 2: /benchmarks/sql/workloads/list.sql
+ - weight: 8 (targets 8.0% of total)
+ - 67 transactions (7.4% of total, tps = 0.559244)
+ - number of failed transactions: 0 (0.000%)
+ - number of serialization failures: 0 (0.000%)
+ - number of deadlock failures: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 3.013 ms
+ - latency stddev = 3.496 ms
+ - statement latencies in milliseconds and failures:
+         0.008           0  \set category CASE WHEN random(1,100)<=60 THEN random(9,32) ELSE random(33,128) END
+         2.803           0  SELECT * FROM products WHERE category_id=:category ORDER BY price,id LIMIT 21;
+SQL script 3: /benchmarks/sql/workloads/stock.sql
+ - weight: 5 (targets 5.0% of total)
+ - 35 transactions (3.9% of total, tps = 0.292142)
+ - number of failed transactions: 0 (0.000%)
+ - number of serialization failures: 0 (0.000%)
+ - number of deadlock failures: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 5.199 ms
+ - latency stddev = 5.261 ms
+ - statement latencies in milliseconds and failures:
+         0.006           0  \set category random(9,128)
+         4.994           0  SELECT * FROM products WHERE category_id=:category AND in_stock ORDER BY price,id LIMIT 21;
+SQL script 4: /benchmarks/sql/workloads/cursor.sql
+ - weight: 7 (targets 7.0% of total)
+ - 78 transactions (8.7% of total, tps = 0.651060)
+ - number of failed transactions: 0 (0.000%)
+ - number of serialization failures: 0 (0.000%)
+ - number of deadlock failures: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 6.172 ms
+ - latency stddev = 4.223 ms
+ - statement latencies in milliseconds and failures:
+         0.008           0  \set category CASE WHEN random(1,100)<=60 THEN random(9,32) ELSE random(33,128) END
+         0.002           0  \set floor random(500,105000)
+         0.001           0  \set after_id random(1,:products)
+         5.980           0  SELECT * FROM products WHERE category_id=:category AND (price,id)>(:floor,:after_id) ORDER BY price,id LIMIT 21;
+SQL script 5: /benchmarks/sql/workloads/brand.sql
+ - weight: 12 (targets 12.0% of total)
+ - 101 transactions (11.2% of total, tps = 0.843039)
+ - number of failed transactions: 0 (0.000%)
+ - number of serialization failures: 0 (0.000%)
+ - number of deadlock failures: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 7.136 ms
+ - latency stddev = 4.997 ms
+ - statement latencies in milliseconds and failures:
+         0.007           0  \set category random(9,128)
+         0.002           0  \set brand random(1,100)
+         6.873           0  SELECT * FROM products WHERE category_id=:category AND brand_id=:brand AND in_stock AND price BETWEEN 500 AND 100000 ORDER BY p
+SQL script 6: /benchmarks/sql/workloads/outbox_pending.sql
+ - weight: 5 (targets 5.0% of total)
+ - 45 transactions (5.0% of total, tps = 0.375611)
+ - number of failed transactions: 0 (0.000%)
+ - number of serialization failures: 0 (0.000%)
+ - number of deadlock failures: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 1.239 ms
+ - latency stddev = 0.901 ms
+ - statement latencies in milliseconds and failures:
+         1.061           0  SELECT id,product_id,product_version,payload
+SQL script 7: /benchmarks/sql/workloads/insert.sql
+ - weight: 5 (targets 5.0% of total)
+ - 49 transactions (5.4% of total, tps = 0.408999)
+ - number of failed transactions: 0 (0.000%)
+ - number of serialization failures: 0 (0.000%)
+ - number of deadlock failures: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 5.893 ms
+ - latency stddev = 6.922 ms
+ - statement latencies in milliseconds and failures:
+         0.466           0  BEGIN;
+         2.522           0  WITH p AS (
+         2.705           0  COMMIT;
+SQL script 8: /benchmarks/sql/workloads/update_price.sql
+ - weight: 5 (targets 5.0% of total)
+ - 40 transactions (4.4% of total, tps = 0.333877)
+ - number of failed transactions: 0 (0.000%)
+ - number of serialization failures: 0 (0.000%)
+ - number of deadlock failures: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 6.401 ms
+ - latency stddev = 3.650 ms
+ - statement latencies in milliseconds and failures:
+         0.013           0  \set id 1+permute(random_zipfian(1,:products,1.10)-1,:products,99053)
+         0.412           0  BEGIN;
+         2.888           0  WITH p AS (
+         2.921           0  COMMIT;
+SQL script 9: /benchmarks/sql/workloads/update_description.sql
+ - weight: 5 (targets 5.0% of total)
+ - 49 transactions (5.4% of total, tps = 0.408999)
+ - number of failed transactions: 0 (0.000%)
+ - number of serialization failures: 0 (0.000%)
+ - number of deadlock failures: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 7.550 ms
+ - latency stddev = 4.608 ms
+ - statement latencies in milliseconds and failures:
+         0.012           0  \set id 1+permute(random_zipfian(1,:products,1.10)-1,:products,99053)
+         0.481           0  BEGIN;
+         3.620           0  WITH p AS (
+         3.243           0  COMMIT;

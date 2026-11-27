@@ -1,0 +1,165 @@
+{
+  "database_bytes": 573839027,
+  "relations": [
+    {
+      "name": "brands",
+      "heap_bytes": 8192,
+      "table_bytes": 49152,
+      "index_bytes": 32768,
+      "total_bytes": 81920,
+      "n_tup_ins": 0,
+      "n_tup_upd": 0,
+      "n_tup_hot_upd": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "name": "categories",
+      "heap_bytes": 8192,
+      "table_bytes": 49152,
+      "index_bytes": 32768,
+      "total_bytes": 81920,
+      "n_tup_ins": 0,
+      "n_tup_upd": 0,
+      "n_tup_hot_upd": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "name": "outbox",
+      "heap_bytes": 113000448,
+      "table_bytes": 113065984,
+      "index_bytes": 8232960,
+      "total_bytes": 121298944,
+      "n_tup_ins": 132,
+      "n_tup_upd": 0,
+      "n_tup_hot_upd": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "name": "products",
+      "heap_bytes": 390111232,
+      "table_bytes": 390250496,
+      "index_bytes": 54059008,
+      "total_bytes": 444309504,
+      "n_tup_ins": 46,
+      "n_tup_upd": 86,
+      "n_tup_hot_upd": 20,
+      "n_dead_tup": 80
+    }
+  ],
+  "indexes": [
+    {
+      "name": "brands_name_key",
+      "relation": "brands",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 16384,
+      "definition": "CREATE UNIQUE INDEX brands_name_key ON public.brands USING btree (name)",
+      "primary": false,
+      "unique": true
+    },
+    {
+      "name": "brands_pkey",
+      "relation": "brands",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 16384,
+      "definition": "CREATE UNIQUE INDEX brands_pkey ON public.brands USING btree (id)",
+      "primary": true,
+      "unique": true
+    },
+    {
+      "name": "categories_parent_id_name_key",
+      "relation": "categories",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 16384,
+      "definition": "CREATE UNIQUE INDEX categories_parent_id_name_key ON public.categories USING btree (parent_id, name) NULLS NOT DISTINCT",
+      "primary": false,
+      "unique": true
+    },
+    {
+      "name": "categories_pkey",
+      "relation": "categories",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 16384,
+      "definition": "CREATE UNIQUE INDEX categories_pkey ON public.categories USING btree (id)",
+      "primary": true,
+      "unique": true
+    },
+    {
+      "name": "outbox_pkey",
+      "relation": "outbox",
+      "idx_scan": 47,
+      "idx_tup_read": 2773,
+      "idx_tup_fetch": 2773,
+      "bytes": 3432448,
+      "definition": "CREATE UNIQUE INDEX outbox_pkey ON public.outbox USING btree (id)",
+      "primary": true,
+      "unique": true
+    },
+    {
+      "name": "outbox_product_id_product_version_key",
+      "relation": "outbox",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 4800512,
+      "definition": "CREATE UNIQUE INDEX outbox_product_id_product_version_key ON public.outbox USING btree (product_id, product_version)",
+      "primary": false,
+      "unique": true
+    },
+    {
+      "name": "products_pkey",
+      "relation": "products",
+      "idx_scan": 654,
+      "idx_tup_read": 730,
+      "idx_tup_fetch": 654,
+      "bytes": 22487040,
+      "definition": "CREATE UNIQUE INDEX products_pkey ON public.products USING btree (id)",
+      "primary": true,
+      "unique": true
+    },
+    {
+      "name": "products_sku_key",
+      "relation": "products",
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "bytes": 31571968,
+      "definition": "CREATE UNIQUE INDEX products_sku_key ON public.products USING btree (sku)",
+      "primary": false,
+      "unique": true
+    }
+  ],
+  "pages": [
+    {
+      "name": "brands",
+      "relpages": 1,
+      "relallvisible": 1,
+      "reltuples": 100
+    },
+    {
+      "name": "categories",
+      "relpages": 1,
+      "relallvisible": 1,
+      "reltuples": 128
+    },
+    {
+      "name": "outbox",
+      "relpages": 13781,
+      "relallvisible": 13781,
+      "reltuples": 151694
+    },
+    {
+      "name": "products",
+      "relpages": 47613,
+      "relallvisible": 47613,
+      "reltuples": 1000021.0
+    }
+  ]
+}

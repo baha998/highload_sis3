@@ -1,0 +1,7 @@
+{
+  "paused_replica_version": 1,
+  "primary_version": 2,
+  "seconds_from_patch_ack_to_observation": 2.7344892999972217,
+  "seconds_from_resume_to_observation": 0.22656000000279164,
+  "notes": "Polling uses psql through Docker and includes transport overhead."
+}

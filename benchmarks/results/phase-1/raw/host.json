@@ -1,0 +1,16 @@
+{
+  "cpu": {
+    "Name": "Intel(R) Core(TM) i5-10500H CPU @ 2.50GHz",
+    "NumberOfCores": 6,
+    "NumberOfLogicalProcessors": 12
+  },
+  "memory_bytes": 17041244160,
+  "os": {
+    "Caption": "Майкрософт Windows 10 Pro",
+    "Version": "10.0.19045",
+    "BuildNumber": "19045"
+  },
+  "host_free_bytes": 53146501120,
+  "wsl_version": "WSL version: 3.0.5.0\r\n\r\nKernel version: 6.18.58.1-1\r\n\r\nWSLg version: 1.0.79\r\n\r\nMSRDC version: 1.2.7391\r\n\r\nDirect3D version: 1.611.1-81528511\r\n\r\nDXCore version: 10.0.26100.1-240331-1435.ge-release\r\n\r\nWindows version: 10.0.19045.6456\r\n\r\n\r\n",
+  "wsl_config_present": false
+}

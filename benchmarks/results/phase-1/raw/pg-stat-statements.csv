@@ -1,0 +1,601 @@
+variant,scenario,repetition,status,pgbench_exit_code,clients,offered_tps,warmup_seconds,measurement_seconds,pgbench_elapsed_seconds,random_seed,queryid,query,calls,rows,total_exec_time,mean_exec_time,max_exec_time,shared_blks_hit,shared_blks_read,shared_blk_read_time,temp_blks_read,temp_blks_written,wal_records,wal_fpi,wal_bytes,source
+baseline,candidate-fixed,1,completed,0,8,8,5,18,17.905372931222637,43191,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",15,297,2303.316142,153.55440946666667,281.938726,49190,666117,1139.5043719999999,0,0,4,0,226,raw/runs/candidate-fixed/baseline/rep-1/statements.json
+baseline,candidate-fixed,1,completed,0,8,8,5,18,17.905372931222637,43191,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",10,210,969.0320980000001,96.90320980000001,215.853652,22713,453577,641.518328,0,0,4,0,224,raw/runs/candidate-fixed/baseline/rep-1/statements.json
+baseline,candidate-fixed,1,completed,0,8,8,5,18,17.905372931222637,43191,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",9,189,927.9933520000001,103.11037244444445,230.550531,42641,386543,725.0943550000001,0,0,3,0,168,raw/runs/candidate-fixed/baseline/rep-1/statements.json
+baseline,candidate-fixed,1,completed,0,8,8,5,18,17.905372931222637,43191,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",7,147,674.2117410000001,96.31596300000001,236.046627,27808,306001,521.770745,0,0,3,0,168,raw/runs/candidate-fixed/baseline/rep-1/statements.json
+baseline,candidate-fixed,1,completed,0,8,8,5,18,17.905372931222637,43191,-4911253871735028426,SELECT * FROM products WHERE id=$1,79,79,87.93596499999997,1.1131134810126586,13.028259,209,107,80.653202,0,0,0,0,0,raw/runs/candidate-fixed/baseline/rep-1/statements.json
+baseline,candidate-fixed,1,completed,0,8,8,5,18,17.905372931222637,43191,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",8,8,20.598342,2.57479275,12.092383,371,30,14.58876,0,0,59,24,192136,raw/runs/candidate-fixed/baseline/rep-1/statements.json
+baseline,candidate-fixed,1,completed,0,8,8,5,18,17.905372931222637,43191,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",9,9,19.568641,2.174293444444445,11.395607,1079,48,9.504349999999997,0,0,83,20,147838,raw/runs/candidate-fixed/baseline/rep-1/statements.json
+baseline,candidate-fixed,1,completed,0,8,8,5,18,17.905372931222637,43191,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",8,8,16.786003,2.0982503749999997,5.324934,317,31,10.398107,0,0,61,27,206663,raw/runs/candidate-fixed/baseline/rep-1/statements.json
+baseline,candidate-fixed,1,completed,0,8,8,5,18,17.905372931222637,43191,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",7,28,0.814861,0.11640871428571428,0.217216,56,0,0,0,0,0,0,0,raw/runs/candidate-fixed/baseline/rep-1/statements.json
+baseline,candidate-fixed,1,completed,0,8,8,5,18,17.905372931222637,43191,11701968915743190,BEGIN,25,0,0.03820200000000001,0.0015280799999999998,0.0038,0,0,0,0,0,0,0,0,raw/runs/candidate-fixed/baseline/rep-1/statements.json
+baseline,candidate-fixed,1,completed,0,8,8,5,18,17.905372931222637,43191,-2835399305386018931,COMMIT,25,0,0.031803,0.00127212,0.0042,0,0,0,0,0,0,0,0,raw/runs/candidate-fixed/baseline/rep-1/statements.json
+category-only,candidate-fixed,1,completed,0,8,8,5,18,17.906710280501546,43191,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",15,297,392.21796699999993,26.147864466666665,110.417162,11710,29589,234.386903,0,0,4,0,224,raw/runs/candidate-fixed/category-only/rep-1/statements.json
+category-only,candidate-fixed,1,completed,0,8,8,5,18,17.906710280501546,43191,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",8,8,33.0695,4.1336875,6.816461,402,42,0.832958,0,0,72,32,252183,raw/runs/candidate-fixed/category-only/rep-1/statements.json
+category-only,candidate-fixed,1,completed,0,8,8,5,18,17.906710280501546,43191,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",9,9,24.589401,2.732155666666667,5.305058,1106,48,0.544338,0,0,92,21,155943,raw/runs/candidate-fixed/category-only/rep-1/statements.json
+category-only,candidate-fixed,1,completed,0,8,8,5,18,17.906710280501546,43191,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",8,8,20.584032999999998,2.5730041249999998,8.247385,325,44,0.573744,0,0,70,33,251645,raw/runs/candidate-fixed/category-only/rep-1/statements.json
+category-only,candidate-fixed,1,completed,0,8,8,5,18,17.906710280501546,43191,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",10,210,9.712582000000001,0.9712582000000001,2.4756750000000003,88,154,2.7216890000000005,0,0,0,0,0,raw/runs/candidate-fixed/category-only/rep-1/statements.json
+category-only,candidate-fixed,1,completed,0,8,8,5,18,17.906710280501546,43191,-4911253871735028426,SELECT * FROM products WHERE id=$1,79,79,7.860644999999999,0.09950183544303798,0.5921420000000001,215,101,2.1889490000000005,0,0,0,0,0,raw/runs/candidate-fixed/category-only/rep-1/statements.json
+category-only,candidate-fixed,1,completed,0,8,8,5,18,17.906710280501546,43191,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",7,147,4.241491,0.6059272857142858,1.167078,83,128,1.4025949999999998,0,0,0,0,0,raw/runs/candidate-fixed/category-only/rep-1/statements.json
+category-only,candidate-fixed,1,completed,0,8,8,5,18,17.906710280501546,43191,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",9,189,3.8907669999999994,0.4323074444444444,0.748753,84,132,1.118779,0,0,0,0,0,raw/runs/candidate-fixed/category-only/rep-1/statements.json
+category-only,candidate-fixed,1,completed,0,8,8,5,18,17.906710280501546,43191,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",7,28,0.9894700000000001,0.14135285714285714,0.251618,56,0,0,0,0,0,0,0,raw/runs/candidate-fixed/category-only/rep-1/statements.json
+category-only,candidate-fixed,1,completed,0,8,8,5,18,17.906710280501546,43191,11701968915743190,BEGIN,25,0,0.05830199999999999,0.00233208,0.0038,0,0,0,0,0,0,0,0,raw/runs/candidate-fixed/category-only/rep-1/statements.json
+category-only,candidate-fixed,1,completed,0,8,8,5,18,17.906710280501546,43191,-2835399305386018931,COMMIT,25,0,0.044202,0.00176808,0.0033,0,0,0,0,0,0,0,0,raw/runs/candidate-fixed/category-only/rep-1/statements.json
+optimized,candidate-high-fixed,1,completed,0,8,100,5,18,17.962022057179905,43191,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",220,4175,137.95168300000006,0.6270531045454544,2.531075,1489,5051,59.031910999999994,0,0,10,0,560,raw/runs/candidate-high-fixed/optimized/rep-1/statements.json
+optimized,candidate-high-fixed,1,completed,0,8,100,5,18,17.962022057179905,43191,-4911253871735028426,SELECT * FROM products WHERE id=$1,840,840,75.91048099999999,0.09036962023809524,0.887162,2769,591,16.498660000000015,0,0,1,0,56,raw/runs/candidate-high-fixed/optimized/rep-1/statements.json
+optimized,candidate-high-fixed,1,completed,0,8,100,5,18,17.962022057179905,43191,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",117,2457,75.44943599999999,0.6448669743589742,1.901331,695,2128,29.906988999999996,0,0,3,0,168,raw/runs/candidate-high-fixed/optimized/rep-1/statements.json
+optimized,candidate-high-fixed,1,completed,0,8,100,5,18,17.962022057179905,43191,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",79,79,64.687005,0.818822848101266,3.8741700000000003,4323,68,1.061972,0,0,1041,44,433458,raw/runs/candidate-high-fixed/optimized/rep-1/statements.json
+optimized,candidate-high-fixed,1,completed,0,8,100,5,18,17.962022057179905,43191,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",92,92,58.84208500000002,0.6395878804347827,2.427369,3576,415,6.7557680000000015,0,0,1075,420,3299092,raw/runs/candidate-high-fixed/optimized/rep-1/statements.json
+optimized,candidate-high-fixed,1,completed,0,8,100,5,18,17.962022057179905,43191,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",81,81,58.349160999999995,0.7203600123456789,5.146161,2719,378,6.9678960000000005,0,0,847,394,3070668,raw/runs/candidate-high-fixed/optimized/rep-1/statements.json
+optimized,candidate-high-fixed,1,completed,0,8,100,5,18,17.962022057179905,43191,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",145,3045,38.60418000000001,0.2662357241379313,2.3738639999999998,2973,511,4.8233549999999985,0,0,3,0,168,raw/runs/candidate-high-fixed/optimized/rep-1/statements.json
+optimized,candidate-high-fixed,1,completed,0,8,100,5,18,17.962022057179905,43191,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",86,1806,31.805206000000005,0.36982797674418605,1.29499,1672,402,5.408291999999999,0,0,1,0,56,raw/runs/candidate-high-fixed/optimized/rep-1/statements.json
+optimized,candidate-high-fixed,1,completed,0,8,100,5,18,17.962022057179905,43191,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",105,420,9.685672,0.09224449523809523,0.32082299999999997,630,0,0,0,0,0,0,0,raw/runs/candidate-high-fixed/optimized/rep-1/statements.json
+optimized,candidate-high-fixed,1,completed,0,8,100,5,18,17.962022057179905,43191,11701968915743190,BEGIN,252,0,0.6060379999999999,0.0024049126984126987,0.045103,0,0,0,0,0,0,0,0,raw/runs/candidate-high-fixed/optimized/rep-1/statements.json
+optimized,candidate-high-fixed,1,completed,0,8,100,5,18,17.962022057179905,43191,-2835399305386018931,COMMIT,252,0,0.4997279999999998,0.0019830476190476195,0.066005,0,0,0,0,0,0,0,0,raw/runs/candidate-high-fixed/optimized/rep-1/statements.json
+without-brand,candidate-high-fixed,1,completed,0,8,100,5,18,17.962636088594774,43191,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",220,4175,2739.4786430000017,12.452175650000001,37.317660000000004,161249,314695,1087.5259919999992,0,0,111,0,6222,raw/runs/candidate-high-fixed/without-brand/rep-1/statements.json
+without-brand,candidate-high-fixed,1,completed,0,8,100,5,18,17.962636088594774,43191,-4911253871735028426,SELECT * FROM products WHERE id=$1,840,840,258.1884030000001,0.30736714642857155,22.423118,2466,894,210.4453460000001,0,0,1,0,56,raw/runs/candidate-high-fixed/without-brand/rep-1/statements.json
+without-brand,candidate-high-fixed,1,completed,0,8,100,5,18,17.962636088594774,43191,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",81,81,175.77254400000004,2.170031407407408,6.837054,2458,457,105.714011,0,0,782,337,2643931,raw/runs/candidate-high-fixed/without-brand/rep-1/statements.json
+without-brand,candidate-high-fixed,1,completed,0,8,100,5,18,17.962636088594774,43191,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",92,92,169.35754299999996,1.8408428586956522,8.575542,3138,578,103.04820299999996,0,0,980,357,2825517,raw/runs/candidate-high-fixed/without-brand/rep-1/statements.json
+without-brand,candidate-high-fixed,1,completed,0,8,100,5,18,17.962636088594774,43191,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",117,2457,110.69457000000003,0.9461074358974354,3.381325,1090,1733,78.61871799999999,0,0,0,0,0,raw/runs/candidate-high-fixed/without-brand/rep-1/statements.json
+without-brand,candidate-high-fixed,1,completed,0,8,100,5,18,17.962636088594774,43191,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",145,3045,66.64716599999998,0.45963562758620685,2.428261,1522,1962,36.34868099999997,0,0,0,0,0,raw/runs/candidate-high-fixed/without-brand/rep-1/statements.json
+without-brand,candidate-high-fixed,1,completed,0,8,100,5,18,17.962636088594774,43191,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",79,79,60.51706,0.766038734177215,5.830603999999999,3991,156,5.954999999999999,0,0,962,40,394196,raw/runs/candidate-high-fixed/without-brand/rep-1/statements.json
+without-brand,candidate-high-fixed,1,completed,0,8,100,5,18,17.962636088594774,43191,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",86,1806,24.19117500000001,0.2812927325581396,0.770551,921,1153,6.675130000000002,0,0,0,0,0,raw/runs/candidate-high-fixed/without-brand/rep-1/statements.json
+without-brand,candidate-high-fixed,1,completed,0,8,100,5,18,17.962636088594774,43191,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",105,420,8.237619000000002,0.0784535142857143,0.32352200000000003,630,0,0,0,0,0,0,0,raw/runs/candidate-high-fixed/without-brand/rep-1/statements.json
+without-brand,candidate-high-fixed,1,completed,0,8,100,5,18,17.962636088594774,43191,11701968915743190,BEGIN,252,0,0.4371270000000002,0.001734630952380952,0.0064,0,0,0,0,0,0,0,0,raw/runs/candidate-high-fixed/without-brand/rep-1/statements.json
+without-brand,candidate-high-fixed,1,completed,0,8,100,5,18,17.962636088594774,43191,-2835399305386018931,COMMIT,252,0,0.35932399999999975,0.0014258888888888889,0.008301,0,0,0,0,0,0,0,0,raw/runs/candidate-high-fixed/without-brand/rep-1/statements.json
+without-pending,candidate-high-fixed,1,completed,0,8,100,5,18,17.96211491782546,43191,-4911253871735028426,SELECT * FROM products WHERE id=$1,840,840,183.64786700000005,0.21862841309523784,4.323798,2769,591,149.28273699999997,0,0,1,0,56,raw/runs/candidate-high-fixed/without-pending/rep-1/statements.json
+without-pending,candidate-high-fixed,1,completed,0,8,100,5,18,17.96211491782546,43191,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",220,4175,175.57084999999992,0.798049318181818,4.745227,1489,5051,133.97703700000002,0,0,10,0,560,raw/runs/candidate-high-fixed/without-pending/rep-1/statements.json
+without-pending,candidate-high-fixed,1,completed,0,8,100,5,18,17.96211491782546,43191,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",92,92,152.43298900000002,1.6568803152173914,24.346854,3382,415,119.59888000000002,0,0,983,420,3293212,raw/runs/candidate-high-fixed/without-pending/rep-1/statements.json
+without-pending,candidate-high-fixed,1,completed,0,8,100,5,18,17.96211491782546,43191,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",81,81,117.57372599999994,1.4515274814814818,9.110029,2544,378,85.76791499999999,0,0,766,394,3065481,raw/runs/candidate-high-fixed/without-pending/rep-1/statements.json
+without-pending,candidate-high-fixed,1,completed,0,8,100,5,18,17.96211491782546,43191,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",117,2457,91.40171500000002,0.7812112393162395,4.91994,695,2128,70.71934500000003,0,0,3,0,168,raw/runs/candidate-high-fixed/without-pending/rep-1/statements.json
+without-pending,candidate-high-fixed,1,completed,0,8,100,5,18,17.96211491782546,43191,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",86,1806,45.26268700000002,0.5263103139534886,3.7967619999999997,1672,402,31.537304999999996,0,0,1,0,56,raw/runs/candidate-high-fixed/without-pending/rep-1/statements.json
+without-pending,candidate-high-fixed,1,completed,0,8,100,5,18,17.96211491782546,43191,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",145,3045,42.68902800000001,0.29440708965517237,3.129642,2973,511,23.623714000000003,0,0,3,0,168,raw/runs/candidate-high-fixed/without-pending/rep-1/statements.json
+without-pending,candidate-high-fixed,1,completed,0,8,100,5,18,17.96211491782546,43191,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",79,79,40.574239,0.5135979620253163,9.415851,4115,66,8.480884000000001,0,0,961,43,427071,raw/runs/candidate-high-fixed/without-pending/rep-1/statements.json
+without-pending,candidate-high-fixed,1,completed,0,8,100,5,18,17.96211491782546,43191,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",105,420,7.007911999999999,0.06674201904761903,0.261218,840,0,0,0,0,0,0,0,raw/runs/candidate-high-fixed/without-pending/rep-1/statements.json
+without-pending,candidate-high-fixed,1,completed,0,8,100,5,18,17.96211491782546,43191,11701968915743190,BEGIN,252,0,0.310027,0.001230265873015874,0.0051,0,0,0,0,0,0,0,0,raw/runs/candidate-high-fixed/without-pending/rep-1/statements.json
+without-pending,candidate-high-fixed,1,completed,0,8,100,5,18,17.96211491782546,43191,-2835399305386018931,COMMIT,252,0,0.283023,0.0011231071428571434,0.030002,0,0,0,0,0,0,0,0,raw/runs/candidate-high-fixed/without-pending/rep-1/statements.json
+without-stock,candidate-high-fixed,1,completed,0,8,100,5,18,17.96132508459733,43191,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",220,4175,120.44804800000004,0.5474911272727273,2.2530580000000002,1508,5032,50.71939399999999,0,0,10,0,560,raw/runs/candidate-high-fixed/without-stock/rep-1/statements.json
+without-stock,candidate-high-fixed,1,completed,0,8,100,5,18,17.96132508459733,43191,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",92,92,119.43074400000002,1.2981602608695648,6.310332,3409,358,6.3262410000000004,0,0,999,368,2908965,raw/runs/candidate-high-fixed/without-stock/rep-1/statements.json
+without-stock,candidate-high-fixed,1,completed,0,8,100,5,18,17.96132508459733,43191,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",81,81,90.07682299999999,1.112059543209877,4.0864780000000005,2612,332,5.805401000000001,0,0,797,346,2712138,raw/runs/candidate-high-fixed/without-stock/rep-1/statements.json
+without-stock,candidate-high-fixed,1,completed,0,8,100,5,18,17.96132508459733,43191,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",79,79,72.27041399999997,0.9148153670886076,4.909744,4092,64,0.7428469999999999,0,0,962,41,402917,raw/runs/candidate-high-fixed/without-stock/rep-1/statements.json
+without-stock,candidate-high-fixed,1,completed,0,8,100,5,18,17.96132508459733,43191,-4911253871735028426,SELECT * FROM products WHERE id=$1,840,840,63.305600000000084,0.07536380952380954,0.6750470000000001,2770,590,13.115910000000005,0,0,1,0,56,raw/runs/candidate-high-fixed/without-stock/rep-1/statements.json
+without-stock,candidate-high-fixed,1,completed,0,8,100,5,18,17.96132508459733,43191,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",117,2457,60.39809299999998,0.5162230170940171,1.615011,701,2122,22.85670000000001,0,0,3,0,168,raw/runs/candidate-high-fixed/without-stock/rep-1/statements.json
+without-stock,candidate-high-fixed,1,completed,0,8,100,5,18,17.96132508459733,43191,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",145,3045,33.91706000000002,0.23391075862068975,1.108575,3050,434,4.227996,0,0,3,0,168,raw/runs/candidate-high-fixed/without-stock/rep-1/statements.json
+without-stock,candidate-high-fixed,1,completed,0,8,100,5,18,17.96132508459733,43191,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",86,1806,28.931709000000005,0.33641522093023263,1.098077,2145,462,4.5452150000000024,0,0,1,0,56,raw/runs/candidate-high-fixed/without-stock/rep-1/statements.json
+without-stock,candidate-high-fixed,1,completed,0,8,100,5,18,17.96132508459733,43191,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",105,420,9.492864000000003,0.09040822857142858,0.385127,630,0,0,0,0,0,0,0,raw/runs/candidate-high-fixed/without-stock/rep-1/statements.json
+without-stock,candidate-high-fixed,1,completed,0,8,100,5,18,17.96132508459733,43191,11701968915743190,BEGIN,252,0,0.6768500000000002,0.0026859126984126974,0.170512,0,0,0,0,0,0,0,0,raw/runs/candidate-high-fixed/without-stock/rep-1/statements.json
+without-stock,candidate-high-fixed,1,completed,0,8,100,5,18,17.96132508459733,43191,-2835399305386018931,COMMIT,252,0,0.407433,0.0016167976190476197,0.009401,0,0,0,0,0,0,0,0,raw/runs/candidate-high-fixed/without-stock/rep-1/statements.json
+covering-card,covering-projection,1,completed,0,8,100,5,18,17.96295107247316,43191,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",220,4175,559.148318,2.541583263636366,48.956952,1415,5125,499.8424820000003,0,0,10,0,560,raw/runs/covering-projection/covering-card/rep-1/statements.json
+covering-card,covering-projection,1,completed,0,8,100,5,18,17.96295107247316,43191,-4911253871735028426,SELECT * FROM products WHERE id=$1,840,840,300.29221599999994,0.3574907333333331,15.54656,2761,599,260.20178999999996,0,0,1,0,56,raw/runs/covering-projection/covering-card/rep-1/statements.json
+covering-card,covering-projection,1,completed,0,8,100,5,18,17.96295107247316,43191,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",92,92,254.60889899999987,2.7674880326086972,52.849817,3776,496,210.70078700000005,0,0,1168,485,3791428,raw/runs/covering-projection/covering-card/rep-1/statements.json
+covering-card,covering-projection,1,completed,0,8,100,5,18,17.96295107247316,43191,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",117,2457,251.98343099999994,2.153704538461538,14.448288999999999,657,2166,221.45787099999998,0,0,3,0,168,raw/runs/covering-projection/covering-card/rep-1/statements.json
+covering-card,covering-projection,1,completed,0,8,100,5,18,17.96295107247316,43191,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",81,81,186.193531,2.2986855679012357,16.557734,2836,443,150.72520800000004,0,0,907,451,3498008,raw/runs/covering-projection/covering-card/rep-1/statements.json
+covering-card,covering-projection,1,completed,0,8,100,5,18,17.96295107247316,43191,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",86,1806,110.43384999999998,1.2841145348837208,16.967461999999998,1327,747,92.870941,0,0,1,0,56,raw/runs/covering-projection/covering-card/rep-1/statements.json
+covering-card,covering-projection,1,completed,0,8,100,5,18,17.96295107247316,43191,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",79,79,45.03497200000001,0.5700629367088608,6.857868,4565,69,6.000212000000001,0,0,1122,47,470769,raw/runs/covering-projection/covering-card/rep-1/statements.json
+covering-card,covering-projection,1,completed,0,8,100,5,18,17.96295107247316,43191,4380651545514938961,"SELECT id,price,title,brand_id,in_stock FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",145,3045,44.77295699999999,0.3087790137931035,5.434971,1355,56,36.127766,0,0,3,0,168,raw/runs/covering-projection/covering-card/rep-1/statements.json
+covering-card,covering-projection,1,completed,0,8,100,5,18,17.96295107247316,43191,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",105,420,5.597985000000001,0.05331414285714285,0.199913,630,0,0,0,0,0,0,0,raw/runs/covering-projection/covering-card/rep-1/statements.json
+covering-card,covering-projection,1,completed,0,8,100,5,18,17.96295107247316,43191,11701968915743190,BEGIN,252,0,0.3514300000000002,0.001394563492063492,0.014401,0,0,0,0,0,0,0,0,raw/runs/covering-projection/covering-card/rep-1/statements.json
+covering-card,covering-projection,1,completed,0,8,100,5,18,17.96295107247316,43191,-2835399305386018931,COMMIT,252,0,0.27721299999999993,0.001100051587301586,0.0058,0,0,0,0,0,0,0,0,raw/runs/covering-projection/covering-card/rep-1/statements.json
+optimized,covering-projection,1,completed,0,8,100,5,18,17.962973924316056,43191,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",220,4175,85.82617500000003,0.39011897727272704,3.539758,1489,5051,36.402079000000015,0,0,10,0,560,raw/runs/covering-projection/optimized/rep-1/statements.json
+optimized,covering-projection,1,completed,0,8,100,5,18,17.962973924316056,43191,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",117,2457,72.65660999999997,0.6209966666666666,2.5606869999999997,695,2128,41.302143,0,0,3,0,168,raw/runs/covering-projection/optimized/rep-1/statements.json
+optimized,covering-projection,1,completed,0,8,100,5,18,17.962973924316056,43191,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",92,92,59.230142999999984,0.6438059021739132,5.097868,3577,415,14.476968000000001,0,0,1075,420,3299091,raw/runs/covering-projection/optimized/rep-1/statements.json
+optimized,covering-projection,1,completed,0,8,100,5,18,17.962973924316056,43191,-4911253871735028426,SELECT * FROM products WHERE id=$1,840,840,49.75133700000001,0.059227782142857184,0.349426,2769,591,10.500587999999999,0,0,1,0,56,raw/runs/covering-projection/optimized/rep-1/statements.json
+optimized,covering-projection,1,completed,0,8,100,5,18,17.962973924316056,43191,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",81,81,45.73715000000001,0.5646561728395062,2.417875,2721,378,11.160715000000001,0,0,847,394,3070667,raw/runs/covering-projection/optimized/rep-1/statements.json
+optimized,covering-projection,1,completed,0,8,100,5,18,17.962973924316056,43191,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",79,79,44.524370999999995,0.5635996329113924,2.947718,4322,68,2.070049,0,0,1042,44,433512,raw/runs/covering-projection/optimized/rep-1/statements.json
+optimized,covering-projection,1,completed,0,8,100,5,18,17.962973924316056,43191,4380651545514938961,"SELECT id,price,title,brand_id,in_stock FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",145,3045,20.02406,0.13809696551724138,0.619745,2973,511,3.891275,0,0,3,0,168,raw/runs/covering-projection/optimized/rep-1/statements.json
+optimized,covering-projection,1,completed,0,8,100,5,18,17.962973924316056,43191,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",86,1806,19.306013000000004,0.22448852325581395,1.124682,1672,402,3.498648,0,0,1,0,56,raw/runs/covering-projection/optimized/rep-1/statements.json
+optimized,covering-projection,1,completed,0,8,100,5,18,17.962973924316056,43191,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",105,420,6.292262,0.059926304761904754,0.329823,630,0,0,0,0,0,0,0,raw/runs/covering-projection/optimized/rep-1/statements.json
+optimized,covering-projection,1,completed,0,8,100,5,18,17.962973924316056,43191,11701968915743190,BEGIN,252,0,0.41602700000000026,0.0016509007936507934,0.023201,0,0,0,0,0,0,0,0,raw/runs/covering-projection/optimized/rep-1/statements.json
+optimized,covering-projection,1,completed,0,8,100,5,18,17.962973924316056,43191,-2835399305386018931,COMMIT,252,0,0.40353300000000003,0.0016013214285714287,0.062404,0,0,0,0,0,0,0,0,raw/runs/covering-projection/optimized/rep-1/statements.json
+baseline,exploratory-closed,1,completed,0,4,0,5,18,18.265728407295438,43191,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",38,723,32745.158768000005,861.7147044210527,1790.186832,514453,1297397,11999.042551999999,0,0,8,0,448,raw/runs/exploratory-closed/baseline/rep-1/statements.json
+baseline,exploratory-closed,1,completed,0,4,0,5,18,18.265728407295438,43191,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",26,546,18825.591302999997,724.0612039615386,1190.044208,346942,891429,7583.522621000002,0,0,6,0,336,raw/runs/exploratory-closed/baseline/rep-1/statements.json
+baseline,exploratory-closed,1,completed,0,4,0,5,18,18.265728407295438,43191,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",23,483,13342.911203999998,580.1265740869565,905.505459,298804,797879,5639.326625,0,0,9,0,506,raw/runs/exploratory-closed/baseline/rep-1/statements.json
+baseline,exploratory-closed,1,completed,0,4,0,5,18,18.265728407295438,43191,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",8,168,5952.816301,744.1020376250001,1107.101116,105685,275791,2451.4912200000003,0,0,2,0,112,raw/runs/exploratory-closed/baseline/rep-1/statements.json
+baseline,exploratory-closed,1,completed,0,4,0,5,18,18.265728407295438,43191,-4911253871735028426,SELECT * FROM products WHERE id=$1,155,155,406.27437800000007,2.6211250193548388,83.53117,458,162,399.070829,0,0,0,0,0,raw/runs/exploratory-closed/baseline/rep-1/statements.json
+baseline,exploratory-closed,1,completed,0,4,0,5,18,18.265728407295438,43191,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",15,15,140.923161,9.3948774,104.736004,615,81,130.356847,0,0,115,57,440472,raw/runs/exploratory-closed/baseline/rep-1/statements.json
+baseline,exploratory-closed,1,completed,0,4,0,5,18,18.265728407295438,43191,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",15,15,20.830503000000004,1.3887002000000002,3.708065,488,51,11.07861,0,0,114,43,345978,raw/runs/exploratory-closed/baseline/rep-1/statements.json
+baseline,exploratory-closed,1,completed,0,4,0,5,18,18.265728407295438,43191,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",17,17,14.28642,0.8403776470588233,4.631012,861,22,3.6640780000000004,0,0,155,13,101317,raw/runs/exploratory-closed/baseline/rep-1/statements.json
+baseline,exploratory-closed,1,completed,0,4,0,5,18,18.265728407295438,43191,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",14,56,1.5387019999999998,0.10990728571428571,0.31052199999999996,112,0,0,0,0,0,0,0,raw/runs/exploratory-closed/baseline/rep-1/statements.json
+baseline,exploratory-closed,1,completed,0,4,0,5,18,18.265728407295438,43191,-2835399305386018931,COMMIT,47,0,0.07700300000000002,0.0016383617021276593,0.0055,0,0,0,0,0,0,0,0,raw/runs/exploratory-closed/baseline/rep-1/statements.json
+baseline,exploratory-closed,1,completed,0,4,0,5,18,18.265728407295438,43191,11701968915743190,BEGIN,47,0,0.072002,0.0015319574468085104,0.0042,0,0,0,0,0,0,0,0,raw/runs/exploratory-closed/baseline/rep-1/statements.json
+optimized,exploratory-closed,1,completed,0,4,0,5,18,17.99215500083608,43191,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",8281,157775,2298.723319999998,0.27759006400193115,4.440117000000001,81519,157172,776.645278999999,0,0,1513,0,85176,raw/runs/exploratory-closed/optimized/rep-1/statements.json
+optimized,exploratory-closed,1,completed,0,4,0,5,18,17.99215500083608,43191,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",3402,3402,1627.6057689999986,0.47842615196942956,40.57145,129803,10967,265.07583099999994,0,0,40053,6513,54891297,raw/runs/exploratory-closed/optimized/rep-1/statements.json
+optimized,exploratory-closed,1,completed,0,4,0,5,18,17.99215500083608,43191,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",3474,3474,1429.2331940000015,0.4114085187104202,17.127336,97423,8539,222.68088300000002,0,0,31085,6303,52572753,raw/runs/exploratory-closed/optimized/rep-1/statements.json
+optimized,exploratory-closed,1,completed,0,4,0,5,18,17.99215500083608,43191,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",3466,3466,1335.6029249999979,0.38534417916907077,8.879832,132158,549,9.286290000000001,0,0,46887,574,10346525,raw/runs/exploratory-closed/optimized/rep-1/statements.json
+optimized,exploratory-closed,1,completed,0,4,0,5,18,17.99215500083608,43191,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",4712,98952,1204.0977539999928,0.2555385725806451,16.446602000000002,39072,74664,391.98899900000174,0,0,726,0,40808,raw/runs/exploratory-closed/optimized/rep-1/statements.json
+optimized,exploratory-closed,1,completed,0,4,0,5,18,17.99215500083608,43191,-4911253871735028426,SELECT * FROM products WHERE id=$1,32483,32483,1054.0471460000015,0.03244919330111138,8.424809999999999,114097,15863,148.00992200000013,0,0,80,0,4500,raw/runs/exploratory-closed/optimized/rep-1/statements.json
+optimized,exploratory-closed,1,completed,0,4,0,5,18,17.99215500083608,43191,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",5400,113400,686.8149250000001,0.12718794907407416,40.741086,127720,2273,19.958959999999973,0,0,82,0,4618,raw/runs/exploratory-closed/optimized/rep-1/statements.json
+optimized,exploratory-closed,1,completed,0,4,0,5,18,17.99215500083608,43191,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",3408,71568,473.49158799999987,0.13893532511737075,12.448507,79099,3077,23.353373000000015,0,0,69,0,3910,raw/runs/exploratory-closed/optimized/rep-1/statements.json
+optimized,exploratory-closed,1,completed,0,4,0,5,18,17.99215500083608,43191,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",3469,13876,169.45585899999975,0.04884861891034877,8.42001,20814,0,0,0,0,0,0,0,raw/runs/exploratory-closed/optimized/rep-1/statements.json
+optimized,exploratory-closed,1,completed,0,4,0,5,18,17.99215500083608,43191,-2835399305386018931,COMMIT,10342,0,11.914350000000432,0.0011520353896731668,0.231011,0,0,0,0,0,0,0,0,raw/runs/exploratory-closed/optimized/rep-1/statements.json
+optimized,exploratory-closed,1,completed,0,4,0,5,18,17.99215500083608,43191,11701968915743190,BEGIN,10342,0,10.63478900000054,0.0010283106749178156,0.089006,0,0,0,0,0,0,0,0,raw/runs/exploratory-closed/optimized/rep-1/statements.json
+over-indexed,exploratory-closed,1,completed,0,4,0,5,18,17.98807300281816,43191,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",1654,1654,2260.2723009999986,1.3665491541717052,18.871235,92321,6488,939.1615030000012,0,0,31348,4751,39143197,raw/runs/exploratory-closed/over-indexed/rep-1/statements.json
+over-indexed,exploratory-closed,1,completed,0,4,0,5,18,17.98807300281816,43191,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",1671,1671,2178.977369999999,1.3039960323159787,29.344628,93600,6367,828.7128450000001,0,0,31677,4526,37486610,raw/runs/exploratory-closed/over-indexed/rep-1/statements.json
+over-indexed,exploratory-closed,1,completed,0,4,0,5,18,17.98807300281816,43191,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",4080,77933,1753.4881609999968,0.42977651004901984,18.906738,39536,78847,665.9762150000017,0,0,676,0,37856,raw/runs/exploratory-closed/over-indexed/rep-1/statements.json
+over-indexed,exploratory-closed,1,completed,0,4,0,5,18,17.98807300281816,43191,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",1758,1758,1255.9580990000024,0.7144244021615476,31.348066,97054,328,25.220706000000018,0,0,36417,342,6442576,raw/runs/exploratory-closed/over-indexed/rep-1/statements.json
+over-indexed,exploratory-closed,1,completed,0,4,0,5,18,17.98807300281816,43191,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",2355,49455,895.8161330000007,0.38038901613588094,5.51959,19154,37657,336.9180589999998,0,0,324,0,18144,raw/runs/exploratory-closed/over-indexed/rep-1/statements.json
+over-indexed,exploratory-closed,1,completed,0,4,0,5,18,17.98807300281816,43191,-4911253871735028426,SELECT * FROM products WHERE id=$1,16040,16040,784.025235000004,0.048879378740648474,7.344908,56213,7959,118.3216949999999,0,0,32,0,1792,raw/runs/exploratory-closed/over-indexed/rep-1/statements.json
+over-indexed,exploratory-closed,1,completed,0,4,0,5,18,17.98807300281816,43191,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",2671,56091,476.4367250000012,0.17837391426432003,6.3990160000000005,63055,1238,16.004987,0,0,39,0,2184,raw/runs/exploratory-closed/over-indexed/rep-1/statements.json
+over-indexed,exploratory-closed,1,completed,0,4,0,5,18,17.98807300281816,43191,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",1724,36204,351.4108849999998,0.20383462006960557,5.392381,39946,1626,22.907789999999995,0,0,35,0,1960,raw/runs/exploratory-closed/over-indexed/rep-1/statements.json
+over-indexed,exploratory-closed,1,completed,0,4,0,5,18,17.98807300281816,43191,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",1666,6664,115.03469200000004,0.0690484345738296,0.552939,9996,0,0,0,0,0,0,0,raw/runs/exploratory-closed/over-indexed/rep-1/statements.json
+over-indexed,exploratory-closed,1,completed,0,4,0,5,18,17.98807300281816,43191,11701968915743190,BEGIN,5083,0,9.640043000000002,0.0018965262640173073,0.171212,0,0,0,0,0,0,0,0,raw/runs/exploratory-closed/over-indexed/rep-1/statements.json
+over-indexed,exploratory-closed,1,completed,0,4,0,5,18,17.98807300281816,43191,-2835399305386018931,COMMIT,5083,0,9.62736700000001,0.001894032461144994,0.219016,0,0,0,0,0,0,0,0,raw/runs/exploratory-closed/over-indexed/rep-1/statements.json
+baseline,formal-fixed,1,completed,0,8,8,30,120,119.9192593309846,43191,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",129,2466,21873.96369,169.56560999999994,1008.863048,2064105,4088293,8710.729598,0,0,28,0,1570,raw/runs/formal-fixed/baseline/rep-1/statements.json
+baseline,formal-fixed,1,completed,0,8,8,30,120,119.9192593309846,43191,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",70,1470,10135.196004999996,144.78851435714284,539.378138,1142231,2196292,4370.816518000002,0,0,13,0,732,raw/runs/formal-fixed/baseline/rep-1/statements.json
+baseline,formal-fixed,1,completed,0,8,8,30,120,119.9192593309846,43191,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",55,1155,8193.62417,148.97498490909092,790.374812,868182,1751719,3557.038705999999,0,0,23,0,1288,raw/runs/formal-fixed/baseline/rep-1/statements.json
+baseline,formal-fixed,1,completed,0,8,8,30,120,119.9192593309846,43191,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",44,924,7312.512045,166.19345556818183,941.5382599999999,709278,1389214,2874.301517,0,0,12,0,672,raw/runs/formal-fixed/baseline/rep-1/statements.json
+baseline,formal-fixed,1,completed,0,8,8,30,120,119.9192593309846,43191,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",56,56,165.086789,2.9479783750000004,66.636232,1321,447,7.573213999999998,0,0,410,164,1315521,raw/runs/formal-fixed/baseline/rep-1/statements.json
+baseline,formal-fixed,1,completed,0,8,8,30,120,119.9192593309846,43191,-4911253871735028426,SELECT * FROM products WHERE id=$1,464,464,123.24895000000005,0.26562273706896555,44.614352000000004,1111,745,54.178447999999996,0,0,0,0,0,raw/runs/formal-fixed/baseline/rep-1/statements.json
+baseline,formal-fixed,1,completed,0,8,8,30,120,119.9192593309846,43191,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",47,47,47.691604,1.0147149787234042,5.197832,2221,360,4.103036,0,0,429,30,268959,raw/runs/formal-fixed/baseline/rep-1/statements.json
+baseline,formal-fixed,1,completed,0,8,8,30,120,119.9192593309846,43191,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",41,41,29.843633,0.7278934878048782,2.2483809999999997,984,318,3.231461000000001,0,0,304,126,999889,raw/runs/formal-fixed/baseline/rep-1/statements.json
+baseline,formal-fixed,1,completed,0,8,8,30,120,119.9192593309846,43191,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",60,240,14.573476,0.2428912666666667,1.7919450000000001,272,208,1.2837129999999997,0,0,0,0,0,raw/runs/formal-fixed/baseline/rep-1/statements.json
+baseline,formal-fixed,1,completed,0,8,8,30,120,119.9192593309846,43191,11701968915743190,BEGIN,144,0,0.2816229999999999,0.0019557152777777784,0.0041,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/baseline/rep-1/statements.json
+baseline,formal-fixed,1,completed,0,8,8,30,120,119.9192593309846,43191,-2835399305386018931,COMMIT,144,0,0.2310179999999999,0.0016042916666666668,0.014602,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/baseline/rep-1/statements.json
+baseline,formal-fixed,2,completed,0,8,8,30,120,119.86569720461486,43192,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",101,1906,15480.271020000002,153.27001009900985,725.916834,1532589,3284356,8282.934294,0,0,31,0,1744,raw/runs/formal-fixed/baseline/rep-2/statements.json
+baseline,formal-fixed,2,completed,0,8,8,30,120,119.86569720461486,43192,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",78,1638,10941.226713000007,140.27213734615387,745.947904,1191818,2523734,5525.378260999999,0,0,16,0,896,raw/runs/formal-fixed/baseline/rep-2/statements.json
+baseline,formal-fixed,2,completed,0,8,8,30,120,119.86569720461486,43192,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",67,1407,10086.666863000002,150.54726661194027,719.54243,1032564,2162842,5387.677597999999,0,0,14,0,784,raw/runs/formal-fixed/baseline/rep-2/statements.json
+baseline,formal-fixed,2,completed,0,8,8,30,120,119.86569720461486,43192,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",35,735,4625.394957,132.15414162857144,505.295242,557338,1111949,2403.753282,0,0,8,0,454,raw/runs/formal-fixed/baseline/rep-2/statements.json
+baseline,formal-fixed,2,completed,0,8,8,30,120,119.86569720461486,43192,-4911253871735028426,SELECT * FROM products WHERE id=$1,437,437,378.12401099999977,0.8652723363844398,55.678324,1089,659,319.3390719999997,0,0,0,0,0,raw/runs/formal-fixed/baseline/rep-2/statements.json
+baseline,formal-fixed,2,completed,0,8,8,30,120,119.86569720461486,43192,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",40,40,187.799711,4.694992775,92.73538,1135,233,160.86965600000002,0,0,292,117,938624,raw/runs/formal-fixed/baseline/rep-2/statements.json
+baseline,formal-fixed,2,completed,0,8,8,30,120,119.86569720461486,43192,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",49,49,174.45846800000004,3.560376897959183,111.671065,2398,300,106.34445399999997,0,0,445,34,301501,raw/runs/formal-fixed/baseline/rep-2/statements.json
+baseline,formal-fixed,2,completed,0,8,8,30,120,119.86569720461486,43192,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",49,49,163.35358499999992,3.3337466326530603,32.247943,1199,370,133.59503800000005,0,0,355,140,1116091,raw/runs/formal-fixed/baseline/rep-2/statements.json
+baseline,formal-fixed,2,completed,0,8,8,30,120,119.86569720461486,43192,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",45,180,7.819185,0.17375966666666665,0.881269,184,176,1.2288879999999998,0,0,0,0,0,raw/runs/formal-fixed/baseline/rep-2/statements.json
+baseline,formal-fixed,2,completed,0,8,8,30,120,119.86569720461486,43192,11701968915743190,BEGIN,138,0,0.387429,0.0028074565217391313,0.147612,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/baseline/rep-2/statements.json
+baseline,formal-fixed,2,completed,0,8,8,30,120,119.86569720461486,43192,-2835399305386018931,COMMIT,138,0,0.19151399999999996,0.0013877826086956524,0.016001,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/baseline/rep-2/statements.json
+baseline,formal-fixed,3,completed,0,8,8,30,120,119.85498330386136,43193,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",118,2265,30250.585085000002,256.3608905508474,2204.31076,1832595,3795071,13618.491537999998,0,0,28,0,1582,raw/runs/formal-fixed/baseline/rep-3/statements.json
+baseline,formal-fixed,3,completed,0,8,8,30,120,119.85498330386136,43193,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",77,1617,17436.284088,226.44524789610375,2008.9034739999997,1183141,2489143,9027.658574999998,0,0,16,0,896,raw/runs/formal-fixed/baseline/rep-3/statements.json
+baseline,formal-fixed,3,completed,0,8,8,30,120,119.85498330386136,43193,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",66,1386,15063.415146999998,228.23356283333325,1518.6884140000002,1020471,2123455,7747.348381999999,0,0,12,0,678,raw/runs/formal-fixed/baseline/rep-3/statements.json
+baseline,formal-fixed,3,completed,0,8,8,30,120,119.85498330386136,43193,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",42,882,12267.598643000005,292.0856819761905,2257.223979,651734,1351313,6195.261979,0,0,12,0,672,raw/runs/formal-fixed/baseline/rep-3/statements.json
+baseline,formal-fixed,3,completed,0,8,8,30,120,119.85498330386136,43193,-4911253871735028426,SELECT * FROM products WHERE id=$1,436,436,218.53321799999986,0.5012229770642206,88.062261,1041,703,9.023660999999992,0,0,0,0,0,raw/runs/formal-fixed/baseline/rep-3/statements.json
+baseline,formal-fixed,3,completed,0,8,8,30,120,119.85498330386136,43193,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",50,50,48.96726800000001,0.97934536,8.408265,1302,332,11.550991000000003,0,0,367,140,1126425,raw/runs/formal-fixed/baseline/rep-3/statements.json
+baseline,formal-fixed,3,completed,0,8,8,30,120,119.85498330386136,43193,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",46,46,30.02717899999999,0.6527647608695651,2.0453569999999996,1996,375,3.060513,0,0,418,18,177383,raw/runs/formal-fixed/baseline/rep-3/statements.json
+baseline,formal-fixed,3,completed,0,8,8,30,120,119.85498330386136,43193,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",36,36,21.375141,0.5937539166666667,2.918625,1037,270,2.2902629999999995,0,0,267,117,921400,raw/runs/formal-fixed/baseline/rep-3/statements.json
+baseline,formal-fixed,3,completed,0,8,8,30,120,119.85498330386136,43193,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",47,188,7.216906,0.15355119148936167,0.46483599999999997,176,200,0.9617699999999999,0,0,0,0,0,raw/runs/formal-fixed/baseline/rep-3/statements.json
+baseline,formal-fixed,3,completed,0,8,8,30,120,119.85498330386136,43193,-2835399305386018931,COMMIT,132,0,1.1755439999999981,0.008905636363636364,1.001536,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/baseline/rep-3/statements.json
+baseline,formal-fixed,3,completed,0,8,8,30,120,119.85498330386136,43193,11701968915743190,BEGIN,132,0,0.353224,0.0026759393939393946,0.077606,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/baseline/rep-3/statements.json
+optimized,formal-fixed,1,completed,0,8,8,30,120,119.86833840395431,43191,-4911253871735028426,SELECT * FROM products WHERE id=$1,464,464,308.1403659999997,0.6640956163793106,99.721558,1430,426,276.93325799999997,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-1/statements.json
+optimized,formal-fixed,1,completed,0,8,8,30,120,119.86833840395431,43191,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",129,2466,244.51984000000002,1.8955026356589146,8.764771,649,3199,200.4178680000001,0,0,5,0,280,raw/runs/formal-fixed/optimized/rep-1/statements.json
+optimized,formal-fixed,1,completed,0,8,8,30,120,119.86833840395431,43191,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",55,1155,163.09170500000002,2.9653037272727274,34.05502,203,1125,145.60218899999998,0,0,1,0,56,raw/runs/formal-fixed/optimized/rep-1/statements.json
+optimized,formal-fixed,1,completed,0,8,8,30,120,119.86833840395431,43191,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",56,56,151.04264699999996,2.697190124999999,32.614464000000005,2220,306,118.36836999999997,0,0,660,290,2265341,raw/runs/formal-fixed/optimized/rep-1/statements.json
+optimized,formal-fixed,1,completed,0,8,8,30,120,119.86833840395431,43191,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",41,41,99.55532799999997,2.428178731707317,10.900755,1462,216,72.67074199999998,0,0,443,214,1660547,raw/runs/formal-fixed/optimized/rep-1/statements.json
+optimized,formal-fixed,1,completed,0,8,8,30,120,119.86833840395431,43191,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",70,1470,83.31030999999997,1.1901472857142854,6.715155,1055,627,65.77938499999999,0,0,2,0,112,raw/runs/formal-fixed/optimized/rep-1/statements.json
+optimized,formal-fixed,1,completed,0,8,8,30,120,119.86833840395431,43191,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",44,924,78.539366,1.7849855909090908,31.761882999999997,652,409,68.177674,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-1/statements.json
+optimized,formal-fixed,1,completed,0,8,8,30,120,119.86833840395431,43191,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",47,47,41.86744999999999,0.8907968085106382,7.735327,3096,66,9.592082000000003,0,0,620,40,357821,raw/runs/formal-fixed/optimized/rep-1/statements.json
+optimized,formal-fixed,1,completed,0,8,8,30,120,119.86833840395431,43191,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",60,240,4.574687,0.07624478333333336,0.328928,360,0,0,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-1/statements.json
+optimized,formal-fixed,1,completed,0,8,8,30,120,119.86833840395431,43191,11701968915743190,BEGIN,144,0,0.27011600000000013,0.0018758055555555555,0.010501,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-1/statements.json
+optimized,formal-fixed,1,completed,0,8,8,30,120,119.86833840395431,43191,-2835399305386018931,COMMIT,144,0,0.24271999999999996,0.0016855555555555554,0.037203,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-1/statements.json
+optimized,formal-fixed,2,completed,0,8,8,30,120,119.80463733035377,43192,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",101,1906,583.997455,5.782153019801979,21.101546999999997,555,2441,522.506971,0,0,2,0,112,raw/runs/formal-fixed/optimized/rep-2/statements.json
+optimized,formal-fixed,2,completed,0,8,8,30,120,119.80463733035377,43192,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",78,1638,390.3459320000001,5.004435025641026,15.340857,293,1584,355.831268,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-2/statements.json
+optimized,formal-fixed,2,completed,0,8,8,30,120,119.80463733035377,43192,-4911253871735028426,SELECT * FROM products WHERE id=$1,437,437,214.35640199999986,0.49051808237986233,10.791896000000001,1393,355,182.67215999999993,0,0,1,0,56,raw/runs/formal-fixed/optimized/rep-2/statements.json
+optimized,formal-fixed,2,completed,0,8,8,30,120,119.80463733035377,43192,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",35,735,141.188857,4.033967342857142,17.931578000000002,399,444,127.27940700000002,0,0,2,0,112,raw/runs/formal-fixed/optimized/rep-2/statements.json
+optimized,formal-fixed,2,completed,0,8,8,30,120,119.80463733035377,43192,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",67,1407,125.87408599999999,1.8787177014925376,20.057028000000003,1186,425,105.88958400000001,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-2/statements.json
+optimized,formal-fixed,2,completed,0,8,8,30,120,119.80463733035377,43192,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",49,49,124.70013599999997,2.544900734693877,11.869945999999999,1745,249,88.73626800000002,0,0,511,236,1837039,raw/runs/formal-fixed/optimized/rep-2/statements.json
+optimized,formal-fixed,2,completed,0,8,8,30,120,119.80463733035377,43192,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",40,40,83.13712799999999,2.0784281999999994,13.086312,1702,214,59.107954,0,0,470,200,1565314,raw/runs/formal-fixed/optimized/rep-2/statements.json
+optimized,formal-fixed,2,completed,0,8,8,30,120,119.80463733035377,43192,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",49,49,67.97532800000002,1.3872515918367343,30.074235,3322,71,23.962493000000006,0,0,644,44,390987,raw/runs/formal-fixed/optimized/rep-2/statements.json
+optimized,formal-fixed,2,completed,0,8,8,30,120,119.80463733035377,43192,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",45,180,3.4914879999999986,0.07758862222222221,0.21091200000000002,270,0,0,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-2/statements.json
+optimized,formal-fixed,2,completed,0,8,8,30,120,119.80463733035377,43192,11701968915743190,BEGIN,138,0,0.465733,0.0033748768115942013,0.15741,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-2/statements.json
+optimized,formal-fixed,2,completed,0,8,8,30,120,119.80463733035377,43192,-2835399305386018931,COMMIT,138,0,0.23702200000000007,0.0017175507246376808,0.048204,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-2/statements.json
+optimized,formal-fixed,3,completed,0,8,8,30,120,119.85429976326503,43193,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",119,2286,740.1361919999997,6.219631865546219,16.303611,586,2896,668.4913679999997,0,0,2,0,112,raw/runs/formal-fixed/optimized/rep-3/statements.json
+optimized,formal-fixed,3,completed,0,8,8,30,120,119.85429976326503,43193,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",67,1407,483.41025799999994,7.215078477611941,22.801564,267,1347,447.0345570000001,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-3/statements.json
+optimized,formal-fixed,3,completed,0,8,8,30,120,119.85429976326503,43193,-4911253871735028426,SELECT * FROM products WHERE id=$1,438,438,325.2069160000001,0.7424815433789957,14.680291,1358,394,291.13129399999997,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-3/statements.json
+optimized,formal-fixed,3,completed,0,8,8,30,120,119.85429976326503,43193,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",77,1617,195.68363100000008,2.5413458571428573,21.719450000000002,1409,446,169.91154400000002,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-3/statements.json
+optimized,formal-fixed,3,completed,0,8,8,30,120,119.85429976326503,43193,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",43,903,151.822092,3.5307463255813953,16.279385,642,394,135.67381600000002,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-3/statements.json
+optimized,formal-fixed,3,completed,0,8,8,30,120,119.85429976326503,43193,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",50,50,129.03986100000003,2.5807972200000004,10.29885,2056,238,89.20168599999998,0,0,591,235,1844979,raw/runs/formal-fixed/optimized/rep-3/statements.json
+optimized,formal-fixed,3,completed,0,8,8,30,120,119.85429976326503,43193,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",36,36,125.379938,3.482776055555555,8.55562,1413,234,94.093115,0,0,382,192,1478030,raw/runs/formal-fixed/optimized/rep-3/statements.json
+optimized,formal-fixed,3,completed,0,8,8,30,120,119.85429976326503,43193,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",46,46,40.728787000000004,0.8854084130434782,3.97679,2893,35,3.406046,0,0,605,28,272695,raw/runs/formal-fixed/optimized/rep-3/statements.json
+optimized,formal-fixed,3,completed,0,8,8,30,120,119.85429976326503,43193,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",47,188,3.1797259999999996,0.06765374468085107,0.152311,282,0,0,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-3/statements.json
+optimized,formal-fixed,3,completed,0,8,8,30,120,119.85429976326503,43193,-2835399305386018931,COMMIT,132,0,0.3347189999999998,0.0025357500000000007,0.067205,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-3/statements.json
+optimized,formal-fixed,3,completed,0,8,8,30,120,119.85429976326503,43193,11701968915743190,BEGIN,132,0,0.28472800000000004,0.0021570303030303017,0.009,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/optimized/rep-3/statements.json
+over-indexed,formal-fixed,1,completed,0,8,8,30,120,119.8681004181982,43191,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",129,2466,58.019947000000016,0.44976703100775195,2.3717930000000003,649,3199,27.14890000000002,0,0,5,0,280,raw/runs/formal-fixed/over-indexed/rep-1/statements.json
+over-indexed,formal-fixed,1,completed,0,8,8,30,120,119.8681004181982,43191,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",56,56,42.95423099999999,0.7670398392857142,10.576709,3054,435,14.825709999999997,0,0,1055,408,3115845,raw/runs/formal-fixed/over-indexed/rep-1/statements.json
+over-indexed,formal-fixed,1,completed,0,8,8,30,120,119.8681004181982,43191,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",47,47,35.802369000000006,0.7617525319148937,4.157118,3914,90,3.0408370000000002,0,0,951,53,467586,raw/runs/formal-fixed/over-indexed/rep-1/statements.json
+over-indexed,formal-fixed,1,completed,0,8,8,30,120,119.8681004181982,43191,-4911253871735028426,SELECT * FROM products WHERE id=$1,464,464,32.48486600000006,0.07001048706896551,0.573647,1430,426,8.017915,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-1/statements.json
+over-indexed,formal-fixed,1,completed,0,8,8,30,120,119.8681004181982,43191,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",41,41,22.613747999999998,0.5515548292682926,2.196178,2227,312,3.150426,0,0,767,302,2299309,raw/runs/formal-fixed/over-indexed/rep-1/statements.json
+over-indexed,formal-fixed,1,completed,0,8,8,30,120,119.8681004181982,43191,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",55,1155,18.93477800000001,0.344268690909091,1.513123,203,1125,7.793572999999999,0,0,1,0,56,raw/runs/formal-fixed/over-indexed/rep-1/statements.json
+over-indexed,formal-fixed,1,completed,0,8,8,30,120,119.8681004181982,43191,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",70,1470,16.581329,0.23687612857142856,1.60253,1055,627,5.051210000000001,0,0,2,0,112,raw/runs/formal-fixed/over-indexed/rep-1/statements.json
+over-indexed,formal-fixed,1,completed,0,8,8,30,120,119.8681004181982,43191,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",44,924,13.715695,0.311720340909091,2.162976,652,409,3.6346540000000007,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-1/statements.json
+over-indexed,formal-fixed,1,completed,0,8,8,30,120,119.8681004181982,43191,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",60,240,3.6333819999999997,0.06055636666666667,0.326227,360,0,0,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-1/statements.json
+over-indexed,formal-fixed,1,completed,0,8,8,30,120,119.8681004181982,43191,11701968915743190,BEGIN,144,0,0.232724,0.0016161388888888883,0.007,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-1/statements.json
+over-indexed,formal-fixed,1,completed,0,8,8,30,120,119.8681004181982,43191,-2835399305386018931,COMMIT,144,0,0.148511,0.0010313263888888887,0.005001,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-1/statements.json
+over-indexed,formal-fixed,2,completed,0,8,8,30,120,119.80141950720797,43192,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",101,1906,471.055654,4.663917366336633,22.726869999999998,555,2441,424.56705099999994,0,0,2,0,112,raw/runs/formal-fixed/over-indexed/rep-2/statements.json
+over-indexed,formal-fixed,2,completed,0,8,8,30,120,119.80141950720797,43192,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",78,1638,318.057377,4.077658679487181,13.613421,293,1584,284.2947680000001,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-2/statements.json
+over-indexed,formal-fixed,2,completed,0,8,8,30,120,119.80141950720797,43192,-4911253871735028426,SELECT * FROM products WHERE id=$1,437,437,255.12181400000017,0.583802778032037,9.688806,1393,355,220.89866899999996,0,0,1,0,56,raw/runs/formal-fixed/over-indexed/rep-2/statements.json
+over-indexed,formal-fixed,2,completed,0,8,8,30,120,119.80141950720797,43192,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",49,49,202.95363500000008,4.141910918367347,17.905693,2758,350,163.28111799999996,0,0,918,330,2524090,raw/runs/formal-fixed/over-indexed/rep-2/statements.json
+over-indexed,formal-fixed,2,completed,0,8,8,30,120,119.80141950720797,43192,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",40,40,170.36282699999998,4.259070674999999,13.32901,2308,319,137.23670500000003,0,0,750,292,2223463,raw/runs/formal-fixed/over-indexed/rep-2/statements.json
+over-indexed,formal-fixed,2,completed,0,8,8,30,120,119.80141950720797,43192,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",35,735,110.308412,3.151668914285715,22.773809,399,444,97.67760899999999,0,0,2,0,112,raw/runs/formal-fixed/over-indexed/rep-2/statements.json
+over-indexed,formal-fixed,2,completed,0,8,8,30,120,119.80141950720797,43192,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",67,1407,103.61560899999999,1.546501626865671,11.643918,1186,425,82.607366,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-2/statements.json
+over-indexed,formal-fixed,2,completed,0,8,8,30,120,119.80141950720797,43192,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",49,49,59.85841399999998,1.221600285714286,14.192352999999999,4318,92,16.704694999999997,0,0,989,55,487574,raw/runs/formal-fixed/over-indexed/rep-2/statements.json
+over-indexed,formal-fixed,2,completed,0,8,8,30,120,119.80141950720797,43192,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",45,180,4.619387,0.10265304444444445,0.450637,270,0,0,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-2/statements.json
+over-indexed,formal-fixed,2,completed,0,8,8,30,120,119.80141950720797,43192,11701968915743190,BEGIN,138,0,0.32182999999999995,0.002332101449275364,0.044303,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-2/statements.json
+over-indexed,formal-fixed,2,completed,0,8,8,30,120,119.80141950720797,43192,-2835399305386018931,COMMIT,138,0,0.224014,0.001623289855072464,0.021801,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-2/statements.json
+over-indexed,formal-fixed,3,completed,0,8,8,30,120,119.85632304434542,43193,52626002070219951,"SELECT * FROM products WHERE category_id=$1 AND brand_id=$2 AND in_stock AND price BETWEEN $3 AND $4 ORDER BY price,id LIMIT $5",119,2286,291.3465060000001,2.4482899663865556,18.46913,586,2896,241.39034800000002,0,0,2,0,112,raw/runs/formal-fixed/over-indexed/rep-3/statements.json
+over-indexed,formal-fixed,3,completed,0,8,8,30,120,119.85632304434542,43193,-4911253871735028426,SELECT * FROM products WHERE id=$1,438,438,287.12363799999986,0.6555334200913245,7.211691999999999,1358,394,251.43953699999997,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-3/statements.json
+over-indexed,formal-fixed,3,completed,0,8,8,30,120,119.85632304434542,43193,-6327463740539265383,"WITH p AS (
+ UPDATE products SET price=price+$2,version=version+$3,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$4,to_jsonb(p) FROM p",50,50,149.14981900000006,2.9829963800000003,12.896517999999999,2839,342,85.943973,0,0,941,334,2565169,raw/runs/formal-fixed/over-indexed/rep-3/statements.json
+over-indexed,formal-fixed,3,completed,0,8,8,30,120,119.85632304434542,43193,-7866168462056984905,"WITH p AS (
+ UPDATE products SET description=left(description,$2)||CASE WHEN right(description,$3)=$4 THEN $5 ELSE $6 END,
+ version=version+$7,updated_at=statement_timestamp() WHERE id=$1 RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$8,to_jsonb(p) FROM p",36,36,131.32807000000003,3.648001944444445,15.994421,2131,345,78.25895999999999,0,0,673,281,2114054,raw/runs/formal-fixed/over-indexed/rep-3/statements.json
+over-indexed,formal-fixed,3,completed,0,8,8,30,120,119.85632304434542,43193,-5875373299677540123,"SELECT * FROM products WHERE category_id=$1 AND in_stock ORDER BY price,id LIMIT $2",43,903,79.51711999999999,1.8492353488372089,21.126836,642,394,66.12572200000001,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-3/statements.json
+over-indexed,formal-fixed,3,completed,0,8,8,30,120,119.85632304434542,43193,-4917083147007614433,"SELECT * FROM products WHERE category_id=$1 AND (price,id)>($2,$3) ORDER BY price,id LIMIT $4",67,1407,53.950328,0.8052287761194029,5.06149,267,1347,32.38649799999999,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-3/statements.json
+over-indexed,formal-fixed,3,completed,0,8,8,30,120,119.85632304434542,43193,-8953945141717964784,"WITH p AS (
+  INSERT INTO products(sku,title,description,price,category_id,brand_id,attributes,images,in_stock)
+  VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8)
+  RETURNING *
+)
+INSERT INTO outbox(product_id,product_version,event_type,payload)
+SELECT id,version,$9,to_jsonb(p) FROM p",46,46,51.31751200000001,1.1155980869565219,3.873296,3691,45,2.9739280000000003,0,0,931,37,349692,raw/runs/formal-fixed/over-indexed/rep-3/statements.json
+over-indexed,formal-fixed,3,completed,0,8,8,30,120,119.85632304434542,43193,926344743596688391,"SELECT * FROM products WHERE category_id=$1 ORDER BY price,id LIMIT $2",77,1617,28.118922,0.36518080519480517,5.865846,1409,446,10.016757000000002,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-3/statements.json
+over-indexed,formal-fixed,3,completed,0,8,8,30,120,119.85632304434542,43193,2892745211215255492,"SELECT id,product_id,product_version,payload
+FROM outbox
+WHERE processed_at IS NULL AND available_at<=statement_timestamp()
+  AND (leased_until IS NULL OR leased_until<=statement_timestamp())
+ORDER BY id LIMIT $1",47,188,4.437531,0.09441555319148937,0.327022,282,0,0,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-3/statements.json
+over-indexed,formal-fixed,3,completed,0,8,8,30,120,119.85632304434542,43193,11701968915743190,BEGIN,132,0,0.2813209999999999,0.0021312196969696965,0.017902,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-3/statements.json
+over-indexed,formal-fixed,3,completed,0,8,8,30,120,119.85632304434542,43193,-2835399305386018931,COMMIT,132,0,0.20931499999999995,0.001585719696969697,0.0043,0,0,0,0,0,0,0,0,raw/runs/formal-fixed/over-indexed/rep-3/statements.json

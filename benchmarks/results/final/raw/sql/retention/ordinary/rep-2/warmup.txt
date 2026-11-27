@@ -1,0 +1,32 @@
+pgbench: setting random seed to 3723
+pgbench (17.12 (Debian 17.12-1.pgdg13+1))
+transaction type: multiple scripts
+scaling factor: 1
+query mode: extended
+number of clients: 4
+number of threads: 4
+maximum number of tries: 1
+duration: 5 s
+number of transactions actually processed: 753
+number of failed transactions: 0 (0.000%)
+number of transactions skipped: 0 (0.000%)
+number of transactions above the 1000.0 ms latency limit: 0/753 (0.000%)
+latency average = 2.110 ms
+latency stddev = 1.495 ms
+rate limit schedule lag: avg 0.352 (max 14.618) ms
+initial connection time = 21.926 ms
+tps = 151.351795 (without initial connection time)
+SQL script 1: /benchmarks/sql/workloads/range.sql
+ - weight: 40 (targets 47.1% of total)
+ - 327 transactions (43.4% of total, tps = 65.726477)
+ - number of failed transactions: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 1.592 ms
+ - latency stddev = 0.880 ms
+SQL script 2: /benchmarks/sql/workloads/pending.sql
+ - weight: 45 (targets 52.9% of total)
+ - 426 transactions (56.6% of total, tps = 85.625318)
+ - number of failed transactions: 0 (0.000%)
+ - number of transactions skipped: 0 (0.000%)
+ - latency average = 2.507 ms
+ - latency stddev = 1.729 ms

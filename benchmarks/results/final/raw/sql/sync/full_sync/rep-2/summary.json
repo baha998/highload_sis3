@@ -1,0 +1,32 @@
+{
+  "samples": {
+    "all": {
+      "n": 9,
+      "p50_ms": 2217.372,
+      "p95_ms": 3384.678,
+      "p99_ms": 3384.678
+    },
+    "full_sync": {
+      "n": 9,
+      "p50_ms": 2217.372,
+      "p95_ms": 3384.678,
+      "p99_ms": 3384.678
+    }
+  },
+  "schedule_lag": {
+    "p50_ms": null,
+    "p95_ms": null,
+    "p99_ms": null
+  },
+  "failed_or_dropped": {},
+  "error_rate": 0.0,
+  "drop_rate": 0.0,
+  "successful_tps_per_configured_second": 0.45,
+  "pgbench_successful_tps": 0.413618,
+  "pgbench_elapsed_seconds": 21.75920777142194,
+  "cluster_wal_bytes": 56,
+  "pgbench_exit_code": 0,
+  "status": "completed",
+  "clients": 1,
+  "offered_tps": 0
+}

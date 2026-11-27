@@ -1,0 +1,23 @@
+{
+  "variant": "over-indexed",
+  "scenario": "formal-fixed",
+  "rep": 1,
+  "rate": 8,
+  "warmup_seconds": 30,
+  "configured_seconds": 120,
+  "clients": 8,
+  "seed": 43191,
+  "workloads": [
+    "lookup@48",
+    "list@8",
+    "stock@5",
+    "cursor@7",
+    "brand@12",
+    "outbox_pending@5",
+    "insert@5",
+    "update_price@5",
+    "update_description@5"
+  ],
+  "db": "sis3_6fd46aa195f34325",
+  "before_bytes": 758281907
+}

@@ -1,0 +1,22 @@
+# SIS #3 experiments
+
+Use the [methodology](benchmark-methodology.md) to generate evidence. The [engineering report](REPORT.md) records the status and the measured results.
+
+| Scenario | Comparison | Evidence to inspect |
+|---|---|---|
+| A. Baseline | Version 001 with constraint indexes only. Same deterministic fixture as other variants. | Exact table counts and heap, index and total bytes in fixture snapshots. Establish baseline SQL tails and throughput. |
+| B. Index design | Baseline, version 002 workload indexes, and extra indexes. Measure lookup, list, brand and stock reads, insert, price update and description update. | Per-script p95/p99, TPS, WAL, HOT proportion, index size and calls. Description can be HOT when its page has space. The excessive updated-at index also affects description updates. |
+| C. Query plans | Compare JSON `EXPLAIN (ANALYZE, BUFFERS, WAL, FORMAT JSON)` plans for the same SQL. | Actual vs estimated rows, shared hits/reads, rows filtered, sort method, heap fetches, planning and execution time. Read bottom-up. Point lookup should be index-friendly in all variants. Record any sequential, ordered index, index-only or bitmap paths actually chosen. |
+| D. Outbox partitions | Ordinary, daily and weekly layouts with equal events and comparable indexes. | Time-range pruning versus fan-out on unbounded pending rows, planning time, insert/update/read tails, physical relation count, storage and maintenance. Bounded retention functions generate UTC windows. |
+| E. Cleanup | Ordinary DELETE against daily and weekly DROP; cutoff is 2026-01-05 UTC against a 2026-02-02 fixture clock. | Equal expired data, elapsed time, WAL, locks, dead tuples, relation size, and read/write p99 during removal. DELETE normally leaves reusable space inside the relation. DROP keeps parent/child locks until commit. Inspect the separate no-traffic cleanup runs. |
+| F. Pooling | Connection per query, direct pgxpool, and pgxpool via PgBouncer. Sweep server pool sizes. | Operation and acquisition percentiles, capacity, queueing, drops, backend and active connection counts, CPU/memory. PostgreSQL query time can remain unchanged while connection setup and backend churn fall. Separate app and server pool limits. |
+| G. Read replicas | Primary only versus primary plus async hot standby with identical write path. | API reads/writes, CPU on both PostgreSQL services, WAL lag, controlled stale-read window and catch-up after replay resumes. A paused standby demonstrates lag, and fresh reads stay on primary. |
+| H. Synchronization | Whole product scan, pending claims with an ack after simulated delivery, and a per-client ID watermark. | SQL latency, candidates and filtered rows in plans, WAL, total acknowledgements, and crash/late-commit tests. Whole scans restart every operation. The other scripts use 100-row batches. SQL results isolate DB-side overhead from Elasticsearch I/O. |
+
+If pg_stat_statements identifies an unexpected query, group by total time to find aggregate load and by mean time to find individually slow statements. The supplied query filters by database so concurrent experiments are easier to separate. Check calls and buffer reads alongside time. For the flag run, report actual events acknowledged from the decrease in pending rows; drain throughput ends when the fixed queue empties. Use the search-profile HTTP test and outbox histograms for real external delivery behavior.
+
+The full-scan load serializes every product into a JSON snapshot and returns the aggregate byte count. This isolates database scan and serialization cost and avoids buffering a million rows per client. It uses a 120-second database statement timeout. For the naïve transport baseline, stream the same snapshots with `COPY (SELECT to_jsonb(p)::text FROM products p ORDER BY id) TO STDOUT`, then time and report the export separately.
+
+An ordinary sequence allocates IDs before commit and does not impose commit order. A reader can observe and checkpoint a higher committed ID while a lower event remains uncommitted. The integration test commits the lower ID later and verifies that pending polling still returns it. A safe commit-ordered CDC checkpoint would add replication slots and checkpoint/recovery semantics. The lab does not deploy that mechanism.
+
+Index candidates and a regular outbox remain provisional until the full matrix demonstrates the trade-offs. Product time partitioning does not serve the access paths and remains outside the default model.

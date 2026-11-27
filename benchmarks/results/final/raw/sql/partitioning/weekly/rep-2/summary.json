@@ -1,0 +1,44 @@
+{
+  "samples": {
+    "all": {
+      "n": 2958,
+      "p50_ms": 2.109,
+      "p95_ms": 8.497,
+      "p99_ms": 16.429
+    },
+    "pending": {
+      "n": 1333,
+      "p50_ms": 2.337,
+      "p95_ms": 8.105,
+      "p99_ms": 15.035
+    },
+    "range": {
+      "n": 1136,
+      "p50_ms": 1.134,
+      "p95_ms": 4.869,
+      "p99_ms": 11.655
+    },
+    "partition_insert": {
+      "n": 489,
+      "p50_ms": 6.022,
+      "p95_ms": 11.577,
+      "p99_ms": 39.474
+    }
+  },
+  "schedule_lag": {
+    "p50_ms": 0.158,
+    "p95_ms": 2.887,
+    "p99_ms": 9.289
+  },
+  "failed_or_dropped": {},
+  "error_rate": 0.0,
+  "drop_rate": 0.0,
+  "successful_tps_per_configured_second": 147.9,
+  "pgbench_successful_tps": 148.001618,
+  "pgbench_elapsed_seconds": 19.98626798796213,
+  "cluster_wal_bytes": 5079328,
+  "pgbench_exit_code": 0,
+  "status": "completed",
+  "clients": 4,
+  "offered_tps": 150
+}
